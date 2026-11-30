@@ -2,7 +2,7 @@
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, HostListener, Inject, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 
@@ -14,6 +14,7 @@ interface Ministerio {
   titulo: string;
   subtitulo: string;
   culto: string;
+  icone: string;
 }
 
 interface AgendaItem {
@@ -38,9 +39,6 @@ interface AniversarianteDaSemana extends AniversarianteItem {
 export class HomeComponent implements OnInit, OnDestroy {
   slideAtual = 0;
   intervalId: ReturnType<typeof setInterval> | null = null;
-  agendaIndex = 0;
-  isAgendaMobile = false;
-  isMinisteriosMobile = false;
 
   aniversariantesSemana: AniversarianteDaSemana[] = [];
   loadingAniversariantes = false;
@@ -51,32 +49,38 @@ export class HomeComponent implements OnInit, OnDestroy {
     {
       titulo: 'Ovelhas de Jesus',
       subtitulo: 'Crianças',
-      culto: 'Todo Domingo às 18h30'
+      culto: 'Todo Domingo às 18h30',
+      icone: '🐑'
     },
     {
       titulo: 'Conjunto Ágape',
       subtitulo: 'Adolescentes',
-      culto: 'Toda primeira Sexta-Feira do Mês às 19h30'
+      culto: 'Toda primeira Sexta-Feira do Mês às 19h30',
+      icone: '🎶'
     },
     {
       titulo: 'Mocidade Voz Celestial',
       subtitulo: 'Jovens',
-      culto: 'Toda segunda Sexta-Feira do Mês às 19h30'
+      culto: 'Toda segunda Sexta-Feira do Mês às 19h30',
+      icone: '🔥'
     },
     {
       titulo: 'Rosa de Saron',
       subtitulo: 'Mulheres',
-      culto: 'Toda terceira Sexta-Feira do Mês às 19h30'
+      culto: 'Toda terceira Sexta-Feira do Mês às 19h30',
+      icone: '🌹'
     },
     {
       titulo: 'Guerreiros de Sião',
       subtitulo: 'Homens',
-      culto: 'Toda última Sexta-Feira do Mês às 19h30'
+      culto: 'Toda última Sexta-Feira do Mês às 19h30',
+      icone: '🛡️'
     },
     {
       titulo: 'Escola Bíblica Dominical',
       subtitulo: 'Todos os Membros',
-      culto: 'Todo Domingo às 8h30'
+      culto: 'Todo Domingo às 8h30',
+      icone: '📚'
     }
   ];
 
@@ -108,9 +112,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
   ];
 
-  visibleCards = 1;
-  startIndex = 0;
-
   imagens: string[] = [
     'assets/reforma/reforma-externa-durante1.jpeg',
     'assets/reforma/reforma-externa-durante2.jpeg',
@@ -127,15 +128,10 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   constructor(@Inject(PLATFORM_ID) private platformId: object) {
     this.isBrowser = isPlatformBrowser(this.platformId);
-
-    if (this.isBrowser) {
-      this.updateVisibleCards();
-    }
   }
 
   ngOnInit(): void {
     if (this.isBrowser) {
-      this.updateVisibleCards();
       this.iniciarAutoSlide();
       this.carregarAniversariantesSemana();
     }
@@ -149,59 +145,6 @@ export class HomeComponent implements OnInit, OnDestroy {
       clearInterval(this.intervalId);
       this.intervalId = null;
     }
-  }
-
-  @HostListener('window:resize')
-  @HostListener('window:orientationchange')
-  onResize(): void {
-    this.updateVisibleCards();
-  }
-
-  updateVisibleCards(): void {
-    if (!this.isBrowser) {
-      return;
-    }
-
-    const isMobileViewport = window.matchMedia('(max-width: 899.98px)').matches;
-    this.isAgendaMobile = isMobileViewport;
-    this.isMinisteriosMobile = isMobileViewport;
-    this.visibleCards = isMobileViewport ? 1 : 3;
-  }
-
-  get visibleMinisterios(): Ministerio[] {
-    if (!this.ministerios.length) {
-      return [];
-    }
-
-    const quantidade = Math.min(this.visibleCards, this.ministerios.length);
-    return Array.from(
-      { length: quantidade },
-      (_, index) => this.ministerios[(this.startIndex + index) % this.ministerios.length]
-    );
-  }
-
-  prev(): void {
-    if (!this.ministerios.length) {
-      return;
-    }
-
-    this.startIndex = (this.startIndex - 1 + this.ministerios.length) % this.ministerios.length;
-  }
-
-  next(): void {
-    if (!this.ministerios.length) {
-      return;
-    }
-
-    this.startIndex = (this.startIndex + 1) % this.ministerios.length;
-  }
-
-  goToMinisterioCard(index: number): void {
-    if (!this.ministerios.length) {
-      return;
-    }
-
-    this.startIndex = index;
   }
 
   iniciarAutoSlide(): void {
@@ -220,26 +163,6 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   goToSlide(index: number): void {
     this.slideAtual = index;
-  }
-
-  prevAgendaCard(): void {
-    if (!this.agendaSemanal.length) {
-      return;
-    }
-
-    this.agendaIndex = (this.agendaIndex - 1 + this.agendaSemanal.length) % this.agendaSemanal.length;
-  }
-
-  nextAgendaCard(): void {
-    if (!this.agendaSemanal.length) {
-      return;
-    }
-
-    this.agendaIndex = (this.agendaIndex + 1) % this.agendaSemanal.length;
-  }
-
-  goToAgendaCard(index: number): void {
-    this.agendaIndex = index;
   }
 
   carregarAniversariantesSemana(): void {

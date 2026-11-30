@@ -1,150 +1,120 @@
-﻿<section class="banner-crescimento">
-  <div class="banner-content">
-    <h2>2026</h2>
-    <h1>O Ano de Efraim</h1>
-    <h1>Sendo duplamente frutífero</h1>
-    <p>"Eu sou a videira, vós, as varas; quem está em mim, e eu nele, este dá muito fruto."<br>
+﻿<!-- HERO -->
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="wrap">
+    <span class="hero-year">2026</span>
+    <h1 id="hero-titulo">O Ano de <span>Efraim</span></h1>
+    <p class="hero-sub">Sendo duplamente frutífero.</p>
+    <p class="verse">
+      "Eu sou a videira, vós, as varas; quem está em mim, e eu nele, este dá muito fruto."
       <strong>João 15:5</strong>
     </p>
-  </div>
-</section>
-
-<section class="pastores-section" id="pastores">
-  <div class="pastores-content">
-    <div class="pastores-heading">
-      <span class="pastores-kicker">Liderança Pastoral</span>
-      <h1>Pastores Locais</h1>
-    </div>
-
-    <div class="pastores-layout">
-      <div class="pastores-imagem">
-        <img src="assets/pastores-photo.svg" alt="Pr. Sebastião Santos e Pra. Edinair" loading="lazy" decoding="async" />
-      </div>
-
-      <div class="pastores-texto">
-        <h3>Pr. Sebastião Santos & Pra. Edinair Rocha</h3>
-        <p>O casal pastoral lidera com dedicação a Igreja Sub-sede Setor 3 desde 2023.
-          O Pastor Sebastião, com mais de 30 anos de ministério, e a Pastora Edinair têm sido instrumentos de Deus
-          na promoção de melhorias, fortalecimento da comunhão e no cuidado com cada irmão da congregação.
-          Seu trabalho tem marcado uma nova fase de crescimento espiritual e união na igreja local.</p>
-      </div>
-    </div>
-
-    <div class="pastores-quote" role="note" aria-label="Mensagem pastoral">
-      <p>"A nossa missão é cuidar, ensinar e guiar cada membro da nossa igreja no caminho do Senhor."</p>
+    <div class="hero-cta">
+      <a class="btn btn-white" [routerLink]="[]" fragment="horarios">Planeje sua visita &rarr;</a>
+      <a class="btn btn-ghost" [routerLink]="['/contribuicao']">Contribuir</a>
     </div>
   </div>
 </section>
 
-<section class="ministerios" id="ministerios">
-  <div class="ministerios-header">
-    <img src="/assets/teto.svg" alt="Elemento decorativo do ministério" class="ministerios-roof" loading="lazy" decoding="async" />
-    <h1>Ministérios</h1>
-    <p>Conheça nossos ministérios:</p>
-  </div>
-  <div class="ministerios-carousel">
-      <button
-        class="ministerios-arrow left"
-        type="button"
-        (click)="prev()"
-        aria-label="Ministério anterior">
-        &#10094;
-      </button>
-
-      <ul class="ministerios-cards">
-        <li class="ministerio-card" *ngFor="let m of visibleMinisterios">
-        <h2 class="ministerio-titulo">{{ m.titulo }}</h2>
-        <h3 class="ministerio-subtitulo">{{ m.subtitulo }}</h3>
-        <div class="culto-info">
-          <span class="culto-label">Culto</span>
-          <span class="culto-horario">{{m.culto}}</span>
-        </div>
+<!-- HORÁRIOS (dados de agendaSemanal) -->
+<div class="hours" id="horarios">
+  <div class="wrap">
+    <div class="hours-card">
+      <ul class="hours-list">
+        <li class="hour" *ngFor="let item of agendaSemanal">
+          <small>{{ item.dia }}</small>
+          <b>{{ item.hora }}</b>
+          <span>{{ item.evento }}</span>
         </li>
       </ul>
-
-      <button
-        class="ministerios-arrow right"
-        type="button"
-        (click)="next()"
-        aria-label="Próximo ministério">
-        &#10095;
-      </button>
+      <a class="hours-link" [routerLink]="['/agenda']">Ver agenda completa &rarr;</a>
+    </div>
   </div>
+</div>
 
-    <div *ngIf="isMinisteriosMobile" class="ministerios-indicators">
-      <span
-        *ngFor="let item of ministerios; let i = index"
-        [class.active]="i === startIndex"
-        (click)="goToMinisterioCard(i)">
-      </span>
-    </div>
-</section>
+<!-- PRIMEIRA VEZ -->
+<section class="first" id="primeira-vez">
+  <div class="wrap">
+    <header class="section-head center">
+      <span class="eyebrow">Primeira vez por aqui?</span>
+      <h2 class="section-title">Você é bem-vindo</h2>
+      <p class="section-sub">Venha nos conhecer. Veja o que você encontra na IEAD Jardim Todos os Santos.</p>
+    </header>
 
-<section class="programacao" id="programacao">
-  <div class="programacao-content">
-    <h2>Agenda Semanal</h2>
-
-    <div class="agenda-semanal">
-      <div *ngIf="isAgendaMobile; else agendaDesktop" class="agenda-carousel">
-        <button
-          class="agenda-arrow left"
-          type="button"
-          (click)="prevAgendaCard()"
-          aria-label="Evento anterior da agenda">
-          &#10094;
-        </button>
-
-        <ul class="agenda-item">
-          <li class="agenda-card">
-            <span class="agenda-dia">{{ agendaSemanal[agendaIndex].dia }}</span>
-            <span class="agenda-hora">{{ agendaSemanal[agendaIndex].hora }}</span>
-            <span class="agenda-evento">{{ agendaSemanal[agendaIndex].evento }}</span>
-          </li>
-        </ul>
-
-        <button
-          class="agenda-arrow right"
-          type="button"
-          (click)="nextAgendaCard()"
-          aria-label="Próximo evento da agenda">
-          &#10095;
-        </button>
-      </div>
-
-      <ng-template #agendaDesktop>
-        <ul class="agenda-grid">
-          <li class="agenda-card" *ngFor="let item of agendaSemanal">
-            <span class="agenda-dia">{{ item.dia }}</span>
-            <span class="agenda-hora">{{ item.hora }}</span>
-            <span class="agenda-evento">{{ item.evento }}</span>
-          </li>
-        </ul>
-      </ng-template>
-
-      <div *ngIf="isAgendaMobile" class="agenda-indicators">
-        <span
-          *ngFor="let item of agendaSemanal; let i = index"
-          [class.active]="i === agendaIndex"
-          (click)="goToAgendaCard(i)">
-        </span>
-      </div>
+    <div class="cards3">
+      <article class="card">
+        <div class="icon" aria-hidden="true">👨‍👩‍👧</div>
+        <h3>Cultos para toda a família</h3>
+        <p>Todo domingo às 18h30 tem o Culto da Família, para todas as idades.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">📖</div>
+        <h3>Ensino da Palavra</h3>
+        <p>Culto de Ensino às quartas, às 19h30, e Escola Bíblica Dominical aos domingos, às 8h30.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">🤝</div>
+        <h3>Um ministério para cada fase</h3>
+        <p>Crianças, adolescentes, jovens, mulheres e homens têm ministérios com encontros próprios.</p>
+      </article>
     </div>
 
-    <button class="btn btn-primary btn-grad" [routerLink]="['/agenda']">
-      Ver Agenda Completa
-    </button>
-
-    <p>
-      Fique por dentro de tudo que está acontecendo em nossa igreja.<br>
-      <strong>Confira nossa agenda de eventos!</strong>
-    </p>
+    <div class="center first-cta">
+      <a class="btn btn-blue" [routerLink]="['/contato']">Como chegar</a>
+    </div>
   </div>
 </section>
 
+<!-- PASTORES -->
+<section class="pastores-section" id="pastores">
+  <div class="wrap pastors-grid">
+    <div class="pastors-photo">
+      <img src="assets/pastores-photo.jpg" alt="Pr. Sebastião Santos e Pra. Edinair Rocha" width="1000" height="1000" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="pastors-text">
+      <span class="eyebrow">Liderança Pastoral</span>
+      <h2 class="section-title">Pr. Sebastião Santos &amp; Pra. Edinair Rocha</h2>
+      <p>
+        O casal pastoral lidera com dedicação a Igreja Sub-sede Setor 3 desde 2023.
+        O Pastor Sebastião, com mais de 30 anos de ministério, e a Pastora Edinair têm sido instrumentos de Deus
+        na promoção de melhorias, fortalecimento da comunhão e no cuidado com cada irmão da congregação.
+        Seu trabalho tem marcado uma nova fase de crescimento espiritual e união na igreja local.
+      </p>
+      <blockquote role="note" aria-label="Mensagem pastoral">
+        "A nossa missão é cuidar, ensinar e guiar cada membro da nossa igreja no caminho do Senhor."
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- MINISTÉRIOS -->
+<section class="ministerios" id="ministerios">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="eyebrow">Ministérios</span>
+      <h2 class="section-title">Um lugar para cada fase da vida</h2>
+      <p class="section-sub">Conheça os nossos ministérios e descubra onde você pode se conectar.</p>
+    </header>
+
+    <ul class="m-grid">
+      <li class="m-card" *ngFor="let m of ministerios">
+        <span class="m-emoji" aria-hidden="true">{{ m.icone }}</span>
+        <span class="tag">{{ m.subtitulo }}</span>
+        <h3>{{ m.titulo }}</h3>
+        <p>{{ m.culto }}</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ANIVERSARIANTES -->
 <section class="aniversariantes" id="aniversariantes">
-  <div class="aniversariantes-content">
-    <h2>Aniversariantes da Semana</h2>
-    <p class="aniversariantes-subtitle">Celebrando vidas que fazem parte da nossa igreja.</p>
+  <div class="wrap">
+    <header class="section-head center">
+      <span class="eyebrow">Celebrando vidas</span>
+      <h2 class="section-title">Aniversariantes da semana</h2>
+      <p class="section-sub">Pessoas que fazem parte da nossa família.</p>
+    </header>
 
     <div *ngIf="loadingAniversariantes" class="aniversariantes-status">
       Carregando aniversariantes...
@@ -178,58 +148,51 @@
   </div>
 </section>
 
-<section class="reforma-section" id="reforma">
-  <h1>Reforma da Igreja</h1>
-
-  <div class="reforma-conteudo">
-    <div class="carousel-container">
-      <div class="carousel-slide">
-        <img [src]="imagens[slideAtual]" alt="Imagem {{ slideAtual + 1}}" class="carousel-image" loading="lazy" decoding="async" />
+<!-- REFORMA + CONTRIBUIÇÃO -->
+<section class="split-section">
+  <div class="wrap split">
+    <article class="panel panel-reforma" id="reforma">
+      <img [src]="imagens[slideAtual]" alt="Obra da reforma da igreja, foto {{ slideAtual + 1 }}" class="panel-bg" loading="lazy" decoding="async" />
+      <div class="panel-body">
+        <span class="eyebrow">Reforma da igreja</span>
+        <h2>Um momento de grande transformação</h2>
+        <p>
+          A reforma da nossa igreja é um passo importante para melhor servir a nossa comunidade.
+          Acompanhe as novidades e participe desse processo conosco!
+        </p>
+        <a class="btn btn-white" [routerLink]="['/reforma']">Saiba mais</a>
+        <div class="carousel-indicators" role="tablist" aria-label="Fotos da reforma">
+          <button
+            type="button"
+            *ngFor="let imagem of imagens; let i = index"
+            [class.active]="i === slideAtual"
+            [attr.aria-label]="'Foto ' + (i + 1)"
+            [attr.aria-selected]="i === slideAtual"
+            role="tab"
+            (click)="goToSlide(i)"></button>
+        </div>
       </div>
-      <div class="carousel-indicators">
-      <span
-        *ngFor="let imagem of imagens; let i = index"
-        [class.active]="i === slideAtual"
-        (click)="goToSlide(i)">
-      </span>
-    </div>
+    </article>
 
-    </div>
-
-
-
-    <div class="reforma-description">
-    <p>Estamos passando por um momento de grande transformação e crescimento.
-      A reforma da nossa igreja é um passo importante para melhor servir a nossa comunidade.
-      Acompanhe as novidades e participe desse processo conosco!</p>
-    <button class="btn-primary btn-grad" [routerLink]="['/reforma']">Saiba Mais</button>
-    </div>
-
-
-  </div>
-
-
-
-</section>
-
-<section class="banner-contribua" id="contribua">
-  <div class="banner-content-contribua">
-    <div class="contribua-text">
-      <span class="contribua-kicker">Contribuição</span>
-      <h2>Faça sua contribuição com alegria</h2>
-      <p>"Trazei todos os dízimos à casa do tesouro, para que haja mantimento na minha casa."</p>
-      <strong>Malaquias 3:10</strong>
-      <p class="contribua-support-text">Sua oferta nos ajuda a manter projetos, ações sociais e o cuidado com a igreja.</p>
-    </div>
-
-    <div class="contribua-card-wrap">
-      <div class="contribua-card">
-        <img src="/assets/coracao-contribua.svg" alt="Contribua" class="contribua-image" loading="lazy" decoding="async" />
-        <h3>Doações e ofertas</h3>
-        <p>Contribua com a obra do Senhor de forma simples e segura.</p>
-        <button class="button-contribua btn-grad" [routerLink]="['/contribuicao']">Contribuir</button>
+    <article class="panel panel-give" id="contribua">
+      <div class="panel-body">
+        <span class="eyebrow">Contribuição</span>
+        <h2>Faça sua contribuição com alegria</h2>
+        <p class="give-verse">
+          "Trazei todos os dízimos à casa do tesouro, para que haja mantimento na minha casa."
+          <strong>Malaquias 3:10</strong>
+        </p>
+        <p>Sua oferta nos ajuda a manter projetos, ações sociais e o cuidado com a igreja.</p>
+        <a class="btn btn-white" [routerLink]="['/contribuicao']">Contribuir</a>
       </div>
-    </div>
+    </article>
   </div>
 </section>
 
+<!-- CTA FINAL -->
+<section class="visit-cta">
+  <div class="wrap center">
+    <h2>Esperamos por você neste domingo</h2>
+    <a class="btn btn-white" [routerLink]="[]" fragment="horarios">Planeje sua visita &rarr;</a>
+  </div>
+</section>

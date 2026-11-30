@@ -15,15 +15,38 @@ import { filter } from 'rxjs/operators';
 export class HeaderComponent {
   menuAberto = false;
   subMenuAberto = false;
+  private naHome = false;
+  private rolou = false;
   private readonly destroyRef = inject(DestroyRef);
 
+  /** Transparente só na Home, no topo; sólido nas demais páginas, ao rolar ou com o menu aberto. */
+  get solid(): boolean {
+    return !this.naHome || this.rolou || this.menuAberto;
+  }
+
   constructor(private readonly router: Router) {
+    this.atualizarEstado();
+
     this.router.events
       .pipe(
         filter((event) => event instanceof NavigationEnd),
         takeUntilDestroyed(this.destroyRef)
       )
-      .subscribe(() => this.fecharMenuCompleto());
+      .subscribe(() => {
+        this.fecharMenuCompleto();
+        this.atualizarEstado();
+      });
+  }
+
+  @HostListener('window:scroll')
+  onScroll(): void {
+    this.atualizarEstado();
+  }
+
+  private atualizarEstado(): void {
+    const caminho = this.router.url.split(/[?#]/)[0];
+    this.naHome = caminho === '/' || caminho === '' || caminho === '/home';
+    this.rolou = typeof window !== 'undefined' && window.scrollY > 40;
   }
 
   toggleMenu(): void {

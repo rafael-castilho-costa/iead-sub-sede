@@ -1,3 +1,24 @@
+/*
+ * Tokens de design globais (identidade extraída da logo).
+ * Azul = globo, vermelho = chama (usar só em detalhes pequenos), preto = letras.
+ */
+:root {
+  --ds-brand: #2e6ea6;
+  --ds-brand-strong: #1f588a;
+  --ds-navy: #0f2a43;
+  --ds-navy-soft: #16384f;
+  --ds-flame: #d02820;
+  --ds-sky: #8fc1f0;
+  --ds-ink: #1c2f42;
+  --ds-muted: #5b6a7a;
+  --ds-line: #dbe7f3;
+  --ds-bg-soft: #f4f8fc;
+  --ds-radius: 18px;
+  --ds-shadow: 0 10px 30px rgba(15, 42, 67, 0.1);
+  --ds-font-head: 'Sora', 'Poppins', sans-serif;
+  --ds-font-body: 'Poppins', system-ui, sans-serif;
+}
+
 body{
   margin: 0;
 }

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protótipo | IEAD Jardim Todos os Santos</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #2e6ea6;
+      --brand-strong: #1f588a;
+      --navy: #0f2a43;
+      --navy-soft: #16384f;
+      --flame: #d02820;      /* vermelho da chama da logo */
+      --flame-strong: #a8201a;
+      --sky: #8fc1f0;        /* azul-claro para destaques sobre fundo escuro */
+      --black: #181818;      /* preto das letras da logo */
+      --ink: #1c2f42;
+      --muted: #5b6a7a;
+      --line: #dbe7f3;
+      --bg: #ffffff;
+      --bg-soft: #f4f8fc;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(15, 42, 67, 0.10);
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: 'Sora', 'Poppins', sans-serif; line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 5.5rem 0; }
+    .eyebrow {
+      display: inline-block; font-size: .78rem; font-weight: 600; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--brand); margin-bottom: .8rem;
+    }
+    .section-title { font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 700; }
+    .section-sub { color: var(--muted); max-width: 56ch; margin: .9rem 0 0; font-size: 1.05rem; }
+    .center { text-align: center; }
+    .center .section-sub { margin-inline: auto; }
+
+    /* Botões */
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.5rem; border-radius: 999px;
+      font: 600 .95rem 'Poppins', sans-serif; border: 2px solid transparent; cursor: pointer;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease, color .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+    .btn-white { background: #fff; color: var(--navy); box-shadow: 0 8px 22px rgba(0, 0, 0, .18); }
+    .btn-white:hover { background: #e6f0fa; }
+    .btn-ghost { border-color: rgba(255,255,255,.55); color: #fff; }
+    .btn-ghost:hover { background: rgba(255,255,255,.12); }
+    .btn-blue { background: var(--brand); color: #fff; }
+    .btn-blue:hover { background: var(--brand-strong); }
+
+    /* Header */
+    header {
+      position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .3s ease, box-shadow .3s ease, padding .3s ease;
+      padding: 1.1rem 0; color: #fff;
+    }
+    header.solid { background: rgba(15,42,67,.96); backdrop-filter: blur(8px); box-shadow: 0 2px 20px rgba(15,42,67,.35); padding: .5rem 0; }
+    .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .7rem; font: 700 1.05rem 'Sora', sans-serif; }
+    .brand-logo { width: 68px; height: 68px; flex: none; transition: width .3s ease, height .3s ease; filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
+    .brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+    header.solid .brand-logo { width: 54px; height: 54px; }
+    nav ul { display: flex; align-items: center; gap: 1.7rem; list-style: none; margin: 0; padding: 0; }
+    nav a.link { font-weight: 500; font-size: .95rem; opacity: .92; position: relative; }
+    nav a.link::after { content: ''; position: absolute; left: 0; bottom: -4px; height: 2px; width: 0; background: var(--flame); transition: width .25s ease; }
+    nav a.link:hover::after { width: 100%; }
+    .menu-btn { display: none; background: none; border: 0; color: inherit; font-size: 1.7rem; cursor: pointer; }
+
+    /* Hero */
+    .hero {
+      position: relative; min-height: 100svh; display: grid; align-items: center; color: #fff; padding: 8rem 0 7rem;
+      background:
+        radial-gradient(900px 500px at 85% 10%, rgba(143,193,240,.28), transparent 60%),
+        linear-gradient(160deg, rgba(15,42,67,.86), rgba(31,88,138,.78)),
+        repeating-linear-gradient(135deg, #1b4c75 0 18px, #1d5280 18px 36px);
+    }
+    .hero > .wrap { width: 100%; }
+    .hero .photo-tag {
+      position: absolute; right: 1rem; bottom: 6.2rem; font-size: .72rem; background: rgba(0,0,0,.35);
+      padding: .3rem .7rem; border-radius: 999px; color: #dbe9f6; backdrop-filter: blur(4px);
+    }
+    .hero-year { font: 700 1rem 'Sora', sans-serif; color: var(--sky); letter-spacing: .3em; }
+    .hero h1 { font-size: clamp(2.6rem, 7.5vw, 5rem); font-weight: 800; margin: .8rem 0 .4rem; max-width: 14ch; }
+    .hero h1 span { color: var(--sky); }
+    .hero-sub { font-size: clamp(1.05rem, 2.2vw, 1.4rem); font-weight: 300; max-width: 34ch; margin: 0 0 1.2rem; }
+    .verse { font-size: .95rem; opacity: .85; max-width: 52ch; border-left: 3px solid var(--flame); padding-left: 1rem; margin: 0 0 2rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: .9rem; }
+
+    /* Faixa de horários (sobrepõe o hero) */
+    .hours { margin-top: -4.2rem; padding: 0 0 1rem; position: relative; z-index: 5; }
+    .hours-card {
+      background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.6rem;
+      display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 1.2rem; align-items: center;
+    }
+    .hour { border-left: 3px solid var(--flame); padding-left: .9rem; }
+    .hour b { display: block; font: 700 1.5rem 'Sora', sans-serif; color: var(--brand-strong); }
+    .hour span { font-size: .88rem; color: var(--muted); line-height: 1.35; display: block; }
+    .hour small { display: block; font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink); margin-bottom: .15rem; }
+
+    /* Primeira vez */
+    .first { background: var(--bg-soft); }
+    .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-top: 2.6rem; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .icon {
+      width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 1.6rem;
+      background: linear-gradient(135deg, #e4f0fb, #cfe3f5); margin-bottom: 1.1rem;
+    }
+    .card h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+    /* Pastores */
+    .pastors-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3.5rem; align-items: center; }
+    .pastors-photo {
+      aspect-ratio: 4/5; border-radius: 28px; position: relative; overflow: hidden;
+      background: linear-gradient(160deg, #cfe3f5, #9fc4e6);
+      display: grid; place-items: center; color: var(--brand-strong); font-weight: 600; text-align: center; padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .pastors-photo::after {
+      content: ''; position: absolute; inset: 14px; border: 2px dashed rgba(31,88,138,.35); border-radius: 20px;
+    }
+    .pastors-text h2 { margin-bottom: 1rem; }
+    .pastors-text p { color: var(--muted); }
+    blockquote {
+      margin: 1.6rem 0 0; padding: 1.2rem 1.4rem; background: var(--bg-soft); border-radius: 14px;
+      border-left: 4px solid var(--flame); font-style: italic;
+    }
+
+    /* Ministérios */
+    .ministries { background: var(--navy); color: #fff; }
+    .ministries .eyebrow { color: var(--sky); }
+    .ministries .section-sub { color: #b9cde0; }
+    .m-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2.6rem; }
+    .m-card {
+      position: relative; padding: 1.6rem; border-radius: var(--radius); background: var(--navy-soft);
+      border: 1px solid rgba(255,255,255,.08); overflow: hidden; transition: transform .25s ease, border-color .25s ease;
+    }
+    .m-card:hover { transform: translateY(-5px); border-color: var(--sky); }
+    .m-card .tag { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--sky); }
+    .m-card h3 { font-size: 1.25rem; margin: .5rem 0 .9rem; }
+    .m-card p { margin: 0; color: #b9cde0; font-size: .9rem; }
+    .m-emoji { position: absolute; right: -.4rem; top: -.6rem; font-size: 4.4rem; opacity: .10; }
+
+    /* Aniversariantes */
+    .bday-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.4rem; }
+    .bday {
+      display: flex; align-items: center; gap: .9rem; background: #fff; border: 1px solid var(--line);
+      border-radius: 999px; padding: .6rem 1.4rem .6rem .6rem; box-shadow: 0 4px 14px rgba(15,42,67,.06);
+    }
+    .avatar {
+      width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font: 700 1.1rem 'Sora', sans-serif;
+      color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-strong));
+    }
+    .bday b { display: block; line-height: 1.2; font-size: .98rem; }
+    .bday span { font-size: .8rem; color: var(--muted); }
+    .note { text-align: center; color: var(--muted); font-size: .78rem; margin-top: 1.4rem; }
+
+    /* Reforma + Contribua */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .panel { border-radius: 26px; padding: 2.6rem; min-height: 340px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
+    .panel h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: .5rem 0 .8rem; }
+    .panel p { margin: 0 0 1.5rem; max-width: 40ch; }
+    .panel-reforma { background: linear-gradient(180deg, rgba(15,42,67,.1), rgba(15,42,67,.88)), repeating-linear-gradient(45deg, #7ea9cf 0 14px, #8db5d8 14px 28px); color: #fff; }
+    .panel-give { background: linear-gradient(150deg, var(--brand), var(--brand-strong)); color: #fff; }
+    .panel .eyebrow { color: inherit; opacity: .8; }
+
+    /* Rodapé */
+    footer { background: var(--navy); color: #c7d8e8; padding: 4.5rem 0 2rem; }
+    .f-cta { text-align: center; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,.12); margin-bottom: 2.6rem; }
+    .f-cta h2 { color: #fff; font-size: clamp(1.7rem, 3.6vw, 2.4rem); margin-bottom: 1.4rem; }
+    .f-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 2rem; }
+    footer h4 { color: #fff; font: 600 .95rem 'Sora', sans-serif; margin: 0 0 .9rem; }
+    footer p, footer li { font-size: .92rem; margin: .3rem 0; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    .copy { text-align: center; font-size: .8rem; margin-top: 2.6rem; opacity: .65; }
+
+    /* Revelação ao rolar */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .btn, .card, .m-card { transition: none; }
+    }
+
+    /* Responsivo */
+    @media (max-width: 960px) {
+      .hours-card { grid-template-columns: repeat(2, 1fr); }
+      .hours-card .btn { grid-column: 1 / -1; justify-content: center; }
+      .cards3, .m-grid { grid-template-columns: 1fr 1fr; }
+      .pastors-grid, .split { grid-template-columns: 1fr; }
+      .pastors-photo { aspect-ratio: 16/11; }
+    }
+    @media (max-width: 700px) {
+      section { padding: 4rem 0; }
+      .menu-btn { display: block; }
+      nav { position: fixed; inset: 0 0 auto 0; top: 0; transform: translateY(-110%); transition: transform .3s ease; background: var(--navy); padding: 5.5rem 1.5rem 2rem; }
+      nav.open { transform: none; }
+      nav ul { flex-direction: column; align-items: flex-start; gap: 1.2rem; color: #fff; }
+      header.menu-open { color: #fff; background: transparent; box-shadow: none; }
+      .menu-btn { position: relative; z-index: 60; }
+      .cards3, .m-grid, .f-grid { grid-template-columns: 1fr; }
+      .hours-card { grid-template-columns: 1fr; }
+      .hero .photo-tag { display: none; }
+    }
+    .banner {
+      position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 80; background: #111c28; color: #e8f1fa;
+      font-size: .78rem; padding: .55rem 1rem; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.3); max-width: 92vw; text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="banner">Protótipo de design · textos reais do site · fotos e nomes de aniversariantes são ilustrativos</div>
+
+<header id="top">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top" aria-label="IEAD Jardim Todos os Santos">
+      <span class="brand-logo"><img src="../../src/assets/logo-header-iead.svg" alt=""></span> IEAD Jd. Todos os Santos
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
+    <nav id="nav">
+      <ul>
+        <li><a class="link" href="#primeira-vez">Visite-nos</a></li>
+        <li><a class="link" href="#pastores">Sobre</a></li>
+        <li><a class="link" href="#horarios">Programação</a></li>
+        <li><a class="link" href="#ministerios">Ministérios</a></li>
+        <li><a class="link" href="#contato">Contato</a></li>
+        <li><a class="btn btn-white" href="#contribua">Contribua</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-year">2026</div>
+    <h1>O Ano de <span>Efraim</span></h1>
+    <p class="hero-sub">Sendo duplamente frutífero.</p>
+    <p class="verse">"Eu sou a videira, vós, as varas; quem está em mim, e eu nele, este dá muito fruto." <strong>João 15:5</strong></p>
+    <div class="hero-cta">
+      <a class="btn btn-white" href="#horarios">Planeje sua visita &rarr;</a>
+      <a class="btn btn-ghost" href="#contribua">Contribuir</a>
+    </div>
+  </div>
+  <span class="photo-tag">▨ aqui entra uma foto real da igreja</span>
+</section>
+
+<!-- HORÁRIOS -->
+<div class="hours" id="horarios">
+  <div class="wrap">
+    <div class="hours-card reveal">
+      <div class="hour"><small>Quarta-feira</small><b>19h30</b><span>Culto de Ensino</span></div>
+      <div class="hour"><small>Sexta-feira</small><b>19h30</b><span>Culto de Departamentos</span></div>
+      <div class="hour"><small>Domingo</small><b>08h30</b><span>Escola Bíblica Dominical</span></div>
+      <div class="hour"><small>Domingo</small><b>18h30</b><span>Culto da Família</span></div>
+      <a class="btn btn-blue" href="#contato">Como chegar</a>
+    </div>
+  </div>
+</div>
+
+<!-- PRIMEIRA VEZ -->
+<section class="first" id="primeira-vez">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Primeira vez aqui?</span>
+      <h2 class="section-title">Você é bem-vindo, do jeito que está</h2>
+      <p class="section-sub">Venha conhecer a nossa igreja. Veja o que esperar da sua primeira visita.</p>
+    </div>
+    <div class="cards3">
+      <article class="card reveal"><div class="icon">🤝</div><h3>Acolhimento</h3><p>Nossa equipe recebe você na porta e ajuda a encontrar um lugar para sentar.</p></article>
+      <article class="card reveal"><div class="icon">👨‍👩‍👧</div><h3>Para toda a família</h3><p>Crianças, adolescentes, jovens e adultos têm ministérios próprios.</p></article>
+      <article class="card reveal"><div class="icon">📖</div><h3>Palavra e comunhão</h3><p>Cultos com ensino bíblico, louvor e tempo de oração.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PASTORES -->
+<section id="pastores">
+  <div class="wrap pastors-grid">
+    <div class="pastors-photo reveal">Foto dos pastores<br>(Pr. Sebastião e Pra. Edinair)</div>
+    <div class="pastors-text reveal">
+      <span class="eyebrow">Liderança pastoral</span>
+      <h2 class="section-title">Pr. Sebastião Santos &amp; Pra. Edinair Rocha</h2>
+      <p>O casal pastoral lidera com dedicação a Igreja Sub-sede Setor 3 desde 2023. O Pastor Sebastião, com mais de 30 anos de ministério, e a Pastora Edinair têm sido instrumentos de Deus na promoção de melhorias, no fortalecimento da comunhão e no cuidado com cada irmão da congregação.</p>
+      <blockquote>"A nossa missão é cuidar, ensinar e guiar cada membro da nossa igreja no caminho do Senhor."</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- MINISTÉRIOS -->
+<section class="ministries" id="ministerios">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Ministérios</span>
+      <h2 class="section-title">Um lugar para cada fase da vida</h2>
+      <p class="section-sub">Conheça os nossos ministérios e descubra onde você pode se conectar.</p>
+    </div>
+    <div class="m-grid">
+      <article class="m-card reveal"><span class="m-emoji">🐑</span><span class="tag">Crianças</span><h3>Ovelhas de Jesus</h3><p>Todo domingo às 18h30</p></article>
+      <article class="m-card reveal"><span class="m-emoji">🎶</span><span class="tag">Adolescentes</span><h3>Conjunto Ágape</h3><p>Toda 1ª sexta-feira do mês às 19h30</p></article>
+      <article class="m-card reveal"><span class="m-emoji">🔥</span><span class="tag">Jovens</span><h3>Mocidade Voz Celestial</h3><p>Toda 2ª sexta-feira do mês às 19h30</p></article>
+      <article class="m-card reveal"><span class="m-emoji">🌹</span><span class="tag">Mulheres</span><h3>Rosa de Saron</h3><p>Toda 3ª sexta-feira do mês às 19h30</p></article>
+      <article class="m-card reveal"><span class="m-emoji">🛡️</span><span class="tag">Homens</span><h3>Guerreiros de Sião</h3><p>Toda última sexta-feira do mês às 19h30</p></article>
+      <article class="m-card reveal"><span class="m-emoji">📚</span><span class="tag">Todos os membros</span><h3>Escola Bíblica Dominical</h3><p>Todo domingo às 8h30</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ANIVERSARIANTES -->
+<section>
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Celebrando vidas</span>
+      <h2 class="section-title">Aniversariantes da semana</h2>
+      <p class="section-sub">Pessoas que fazem parte da nossa família.</p>
+    </div>
+    <div class="bday-grid reveal">
+      <div class="bday"><span class="avatar">M</span><div><b>Maria Exemplo</b><span>Quarta · 14/03</span></div></div>
+      <div class="bday"><span class="avatar">J</span><div><b>João Exemplo</b><span>Sexta · 16/03</span></div></div>
+      <div class="bday"><span class="avatar">A</span><div><b>Ana Exemplo</b><span>Sábado · 17/03</span></div></div>
+    </div>
+    <p class="note">Nomes ilustrativos. No site, a lista vem da planilha enviada pelo painel admin.</p>
+  </div>
+</section>
+
+<!-- REFORMA + CONTRIBUA -->
+<section style="padding-top:0" id="contribua">
+  <div class="wrap split">
+    <div class="panel panel-reforma reveal">
+      <span class="eyebrow">Reforma da igreja</span>
+      <h2>Um momento de grande transformação</h2>
+      <p>A reforma é um passo importante para servir melhor a nossa comunidade. Acompanhe e participe.</p>
+      <div><a class="btn btn-white" href="#">Saiba mais</a></div>
+    </div>
+    <div class="panel panel-give reveal">
+      <span class="eyebrow">Contribuição</span>
+      <h2>Contribua com alegria</h2>
+      <p>"Trazei todos os dízimos à casa do tesouro, para que haja mantimento na minha casa." <strong>Malaquias 3:10</strong></p>
+      <div><a class="btn btn-white" href="#">Contribuir</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer id="contato">
+  <div class="wrap">
+    <div class="f-cta reveal">
+      <h2>Esperamos por você neste domingo</h2>
+      <a class="btn btn-white" href="#horarios">Planeje sua visita &rarr;</a>
+    </div>
+    <div class="f-grid">
+      <div>
+        <h4>Endereço</h4>
+        <p>Rua Vereador José Eduardo, Qd 8b, Lote 01<br>Jardim Todos os Santos<br>Senador Canedo - GO</p>
+      </div>
+      <div>
+        <h4>A igreja</h4>
+        <ul><li>Quem somos</li><li>Ministérios</li><li>Agenda</li><li>Contribuição</li></ul>
+      </div>
+      <div>
+        <h4>Redes sociais</h4>
+        <ul><li>Instagram</li><li>YouTube</li></ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 IEAD Jardim Todos os Santos · Protótipo de design</p>
+  </div>
+</footer>
+
+<script>
+  const header = document.querySelector('header');
+  const onScroll = () => header.classList.toggle('solid', window.scrollY > 40);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  const nav = document.getElementById('nav'), btn = document.getElementById('menuBtn');
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    header.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.innerHTML = open ? '&#10005;' : '&#9776;';
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open'); header.classList.remove('menu-open'); btn.innerHTML = '&#9776;'; btn.setAttribute('aria-expanded', false);
+  }));
+
+  const io = new IntersectionObserver((entries) => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+</script>
+</body>
+</html>

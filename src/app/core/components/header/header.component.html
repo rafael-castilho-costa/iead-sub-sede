@@ -1,10 +1,11 @@
-﻿<header class="header">
+﻿<header class="header" [class.solid]="solid">
   <div class="mobile-backdrop" *ngIf="menuAberto" (click)="fecharMenu()"></div>
 
   <div class="header-container">
-    <div [routerLink]="['/']" class="logo" (click)="aoClicarLink()">
-      <img src="assets/logo-header-iead.svg" alt="IEAD Logo">
-    </div>
+    <a [routerLink]="['/']" class="logo" (click)="aoClicarLink()" aria-label="IEAD Jardim Todos os Santos - Início">
+      <img src="assets/logo-header-iead.svg" alt="" />
+      <span class="logo-name">IEAD Jd. Todos os Santos</span>
+    </a>
 
     <button
       class="menu-toggle"
@@ -37,8 +38,8 @@
 
       <a [routerLink]="['/agenda']" (click)="aoClicarLink()">Programação</a>
       <a [routerLink]="['/']" fragment="ministerios" (click)="aoClicarLink()">Ministérios</a>
-      <a [routerLink]="['/contribuicao']" (click)="aoClicarLink()">Contribua</a>
       <a [routerLink]="['/contato']" (click)="aoClicarLink()">Contato</a>
+      <a [routerLink]="['/contribuicao']" class="nav-cta" (click)="aoClicarLink()">Contribua</a>
     </nav>
   </div>
 </header>

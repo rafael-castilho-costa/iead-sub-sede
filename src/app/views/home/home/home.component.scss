@@ -1,1162 +1,665 @@
 ﻿:host {
   display: block;
-  width: 100%;
-}
+  font-family: var(--ds-font-body);
+  color: var(--ds-ink);
+  line-height: 1.6;
 
-.banner-crescimento {
-  position: relative;
-  padding: 10rem 0 5rem;
-  background-image: url('/assets/tema2026.svg');
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
-  min-height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(112deg, rgba(11, 42, 75, 0.72) 0%, rgba(18, 64, 106, 0.52) 42%, rgba(29, 95, 156, 0.28) 100%),
-      radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.16), transparent 58%);
-    pointer-events: none;
-  }
-}
-.pastores-section {
-  padding: 3.5rem 1rem;
-  background: linear-gradient(180deg, #ffffff 0%, #f3f8fd 100%);
-
-  .pastores-content {
-    max-width: 1120px;
-    margin: 0 auto;
-    border: 1px solid #d6e5f4;
-    border-radius: 24px;
-    background: linear-gradient(170deg, #ffffff 0%, #f8fbff 100%);
-    box-shadow: 0 14px 30px rgba(18, 53, 85, 0.1);
-    padding: 2.1rem;
-  }
-
-  .pastores-heading {
-    text-align: center;
-    margin-bottom: 1.7rem;
-  }
-
-  .pastores-kicker {
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid #c8dbef;
-    border-radius: 999px;
-    padding: 0.26rem 0.78rem;
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #2d699d;
-    background: #eef6ff;
-    margin-bottom: 0.85rem;
-  }
-
-  h1 {
-    font-family: 'Anton', sans-serif;
-    font-weight: 900;
-    font-size: 3rem;
-    text-align: center;
+  h1,
+  h2,
+  h3 {
+    font-family: var(--ds-font-head);
+    line-height: 1.15;
     margin: 0;
-    color: #2e6ea6;
+    letter-spacing: -0.02em;
   }
 
-  .pastores-layout {
-    display: grid;
-    grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr);
-    align-items: center;
-    gap: 1.8rem;
+  img {
+    max-width: 100%;
+    display: block;
   }
 
-  .pastores-imagem {
-    border-radius: 18px;
-    padding: 0.8rem;
-    background: linear-gradient(170deg, #ffffff 0%, #edf5ff 100%);
-    border: 1px solid #d7e7f6;
-    box-shadow: 0 10px 22px rgba(20, 54, 86, 0.12);
-
-    img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 12px;
-    }
-  }
-
-  .pastores-texto {
-    text-align: left;
-
-    h3 {
-      margin: 0 0 0.8rem;
-      font-size: 1.55rem;
-      font-family: 'Sora', sans-serif;
-      font-weight: 700;
-      color: #1f5d91;
-      line-height: 1.25;
-    }
-
-    p {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      font-size: 1.05rem;
-      line-height: 1.65;
-      color: #334f6b;
-    }
-  }
-
-  .pastores-quote {
-    margin: 1.5rem 0 0;
-    padding: 1rem 1.2rem;
-    border-left: 4px solid #2e6ea6;
-    border-radius: 12px;
-    background: #eef5fc;
-    text-align: center;
-
-    p {
-      margin: 0;
-      font-style: italic;
-      font-family: 'Poppins', sans-serif;
-      font-size: 1rem;
-      color: #2a5d8a;
-      line-height: 1.55;
-    }
+  section {
+    padding: 5.5rem 0;
   }
 }
 
+/* Sem isso, width: 100% + padding estoura a largura (ex.: .wrap, .panel-body). */
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
 
-
-.banner-content {
-  position: relative;
-  z-index: 1;
-  max-width: 1200px;
+.wrap {
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0 20px;
-  color: #f4e9c0;
-  text-shadow: 0 10px 24px rgba(2, 15, 28, 0.62);
-  display: flex;
-  flex-direction: column;
-  align-self: center;
-
-  h2 {
-    font-size: 5rem;
-    font-family: 'Sora', sans-serif;
-    font-weight: 700;
-    margin: 0;
-    align-self: center;
-  }
-  h1 {
-    font-size: 3rem;
-    font-family: 'Sora', sans-serif;
-    font-weight: 600;
-    margin: auto;
-
-  }
-  p {
-    font-size: 1.5rem;
-    font-family: 'Sora', sans-serif;
-    font-weight: 400;
-    margin: 25 0 0 0;
-    color: #f2f6fa;
-    strong {
-      font-size: 1.5rem;
-      font-weight: 700;
-      display: block;
-      margin-top: 0.5rem;
-      color: #ffffff;
-    }
-  }
+  padding: 0 1.25rem;
 }
 
-
-.programacao {
-  padding: 3rem 1rem;
-  background: linear-gradient(180deg, #f7fbff 0%, #eef6ff 100%);
-
-  .programacao-content {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-    color: #2e6ea6;
-    text-align: center;
-  }
-
-  h2 {
-    font-family: 'Anton', sans-serif;
-    font-size: 2.5rem;
-    font-weight: 900;
-    color: #2e6ea6;
-    margin: 0 0 2rem;
-  }
-
-  .agenda-semanal {
-    width: 100%;
-    margin-bottom: 1.5rem;
-  }
-
-  .agenda-carousel {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 0.7rem;
-    max-width: 760px;
-    margin: 0 auto;
-  }
-
-  .agenda-arrow {
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid #c8dcef;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    color: #2a628f;
-    font-size: 1.05rem;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 3px 10px rgba(9, 42, 73, 0.12);
-    transition: transform 0.2s, box-shadow 0.2s;
-
-    &:hover {
-      transform: scale(1.03);
-      box-shadow: 0 5px 12px rgba(9, 42, 73, 0.16);
-    }
-  }
-
-  .agenda-item {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: block;
-  }
-
-  .agenda-grid {
-    list-style: none;
-    margin: 0 auto;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 0.9rem;
-    max-width: 1060px;
-  }
-
-  .agenda-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.55rem;
-    text-align: center;
-    border-radius: 16px;
-    border: 1px solid #d7e5f3;
-    background: #ffffff;
-    box-shadow: 0 10px 22px rgba(33, 84, 133, 0.08);
-    padding: 1rem;
-    min-height: 128px;
-  }
-
-  .agenda-dia {
-    font-family: 'Sora', sans-serif;
-    font-size: 1rem;
-    font-weight: 700;
-    color: #1f5d91;
-  }
-
-  .agenda-hora {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 64px;
-    padding: 0.2rem 0.65rem;
-    border-radius: 999px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: #ffffff;
-    background: linear-gradient(90deg, #2e6ea6 0%, #3498f3 100%);
-  }
-
-  .agenda-evento {
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.98rem;
-    font-weight: 500;
-    color: #1f1f1f;
-    line-height: 1.4;
-  }
-
-  .agenda-indicators {
-    display: flex;
-    justify-content: center;
-    margin-top: 0.8rem;
-    gap: 0.5rem;
-  }
-
-  .agenda-indicators span {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background-color: #bfd8f0;
-    cursor: pointer;
-    transition: background-color 0.25s ease, transform 0.25s ease;
-  }
-
-  .agenda-indicators span.active {
-    background-color: #1f5d91;
-    transform: scale(1.1);
-  }
-
-  .programacao-content p {
-    font-size: 1rem;
-    font-family: 'Sora', sans-serif;
-    color: #2e6ea6;
-    margin-top: 1rem;
-  }
-
-  .btn.btn-primary {
-    border-radius: 2rem;
-    padding: 0.8rem 2.2rem;
-    font-size: 1rem;
-    font-weight: 600;
-    margin: 0.8rem auto 0;
-    display: block;
-    letter-spacing: 0.5px;
-  }
+.center {
+  text-align: center;
 }
 
-.aniversariantes {
-  padding: 3rem 1rem;
-  background: #ffffff;
-
-  .aniversariantes-content {
-    max-width: 1100px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  h2 {
-    margin: 0;
-    font-family: 'Anton', sans-serif;
-    font-size: 2.3rem;
-    color: #2e6ea6;
-  }
-
-  .aniversariantes-subtitle {
-    margin: 0.6rem 0 1.3rem;
-    font-family: 'Poppins', sans-serif;
-    font-size: 1rem;
-    font-weight: 400;
-    color: #58708a;
-  }
-
-  .aniversariantes-status {
-    margin: 0 auto;
-    max-width: 720px;
-    border-radius: 12px;
-    padding: 0.85rem 1rem;
-    background: #eef5fc;
-    color: #42617f;
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.95rem;
-  }
-
-  .aniversariantes-status.error {
-    background: #fee2e2;
-    color: #9b1c1c;
-
-    p {
-      margin: 0 0 0.65rem;
-    }
-  }
-
-  .btn-retry {
-    border: none;
-    border-radius: 999px;
-    padding: 0.45rem 0.8rem;
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.86rem;
-    background: #2e6ea6;
-    color: #fff;
-    cursor: pointer;
-  }
-
-  .aniversariantes-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 0.85rem;
-    margin-top: 1rem;
-  }
-
-  .aniversariante-card {
-    border: 1px solid #d7e5f3;
-    border-radius: 14px;
-    padding: 0.85rem;
-    background: #f9fcff;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    text-align: left;
-    opacity: 0;
-    transform: translateY(8px);
-    animation: aniversarianteFadeIn 0.45s ease-out forwards;
-  }
-
-  .aniversariante-card:nth-child(1) { animation-delay: 0.04s; }
-  .aniversariante-card:nth-child(2) { animation-delay: 0.1s; }
-  .aniversariante-card:nth-child(3) { animation-delay: 0.16s; }
-  .aniversariante-card:nth-child(n + 4) { animation-delay: 0.22s; }
-
-  @keyframes aniversarianteFadeIn {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .aniversariante-avatar {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    overflow: hidden;
-    background: #d9e9f8;
-    border: 1px solid #c9ddf0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    span {
-      font-family: 'Poppins', sans-serif;
-      font-weight: 700;
-      color: #1f5d91;
-    }
-  }
-
-  .aniversariante-info {
-    h3 {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      font-size: 1rem;
-      font-weight: 600;
-      color: #1f3f5f;
-    }
-
-    .meta {
-      display: flex;
-      gap: 0.45rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .data,
-    .dias {
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.78rem;
-      border-radius: 999px;
-      padding: 0.18rem 0.5rem;
-      line-height: 1.2;
-    }
-
-    .data {
-      background: #dcecff;
-      color: #1f5d91;
-      font-weight: 600;
-    }
-
-    .dias {
-      background: #edf4fb;
-      color: #436280;
-    }
-  }
+/* ---------- Tipografia de seção ---------- */
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ds-brand);
+  margin-bottom: 0.8rem;
 }
 
-.btn-grad {
-  background: linear-gradient(90deg, #3498f3 0%, #2176c7 100%);
-  color: #fff;
-  border: none;
-  box-shadow: 0 4px 16px rgba(52, 152, 243, 0.15);
+.section-title {
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  font-weight: 700;
+}
+
+.section-sub {
+  color: var(--ds-muted);
+  max-width: 56ch;
+  margin: 0.9rem 0 0;
+  font-size: 1.05rem;
+}
+
+.section-head.center .section-sub {
+  margin-inline: auto;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font: 600 0.95rem var(--ds-font-body);
+  text-decoration: none;
   cursor: pointer;
-  transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
 
   &:hover {
-    background: linear-gradient(90deg, #2176c7 0%, #3498f3 100%);
-    box-shadow: 0 8px 24px rgba(52, 152, 243, 0.22);
-    transform: translateY(-2px) scale(1.03);
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--ds-sky);
+    outline-offset: 3px;
   }
 }
-.ministerios {
-  background: radial-gradient(circle at 10% 10%, #4e8dc2 0%, #2e6ea6 38%, #255a86 100%);
-  padding: 3rem 1rem;
+
+.btn-white {
+  background: #fff;
+  color: var(--ds-navy);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+
+  &:hover {
+    background: #e6f0fa;
+  }
+}
+
+.btn-ghost {
+  border-color: rgba(255, 255, 255, 0.55);
   color: #fff;
-  text-align: center;
-  overflow-x: hidden;
 
-  .ministerios-header {
-    margin-bottom: 2rem;
-    position: relative;
-
-    .ministerios-roof {
-      display: block;
-      margin: 0 auto 1rem auto;
-      max-width:300px;
-      width: 100%;
-      height: auto;
-      transform: none;
-    }
-    h1 {
-      margin-top: 0;
-      font-family: 'Anton', sans-serif;
-      font-size: 3rem;
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 0.5rem;
-    }
-    p {
-      margin-top: 0;
-      font-family: 'Poppins', sans-serif;
-      font-size: 1.1rem;
-      color: #dceeff;
-    }
-  }
-
-  .ministerios-carousel {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 0.8rem;
-    max-width: 1240px;
-    margin: 0 auto;
-    width: 100%;
-    overflow: hidden;
-  }
-
-  .ministerios-cards {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-    width: 100%;
-    min-width: 0;
-  }
-
-  .ministerio-card {
-    background: linear-gradient(170deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-top: 4px solid #9fd1ff;
-    border-radius: 18px;
-    padding: 1.35rem 1.1rem 1.1rem;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: space-between;
-    box-shadow: 0 12px 28px rgba(10, 29, 47, 0.22);
-    backdrop-filter: blur(3px);
-    min-height: 220px;
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
-
-    &:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 32px rgba(10, 29, 47, 0.28);
-    }
-
-    .ministerio-titulo {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin: 0 0 0.4rem;
-      font-family: 'Sora', sans-serif;
-      line-height: 1.25;
-      color: #ffffff;
-      overflow-wrap: anywhere;
-    }
-
-    .ministerio-subtitulo {
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin: 0 0 0.85rem;
-      color: #d4e9ff;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .culto-info {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 12px;
-      padding: 0.75rem;
-      text-align: left;
-    }
-
-    .culto-label {
-      display: inline-block;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #bfe0ff;
-      margin-bottom: 0.35rem;
-    }
-
-    .culto-horario {
-      display: block;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: #ffffff;
-      line-height: 1.45;
-    }
-  }
-
-  .ministerios-arrow {
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid #c8dcef;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    color: #2a628f;
-    font-size: 1rem;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 3px 10px rgba(9, 42, 73, 0.12);
-    transition: transform 0.2s, box-shadow 0.2s;
-
-    &:hover {
-      transform: scale(1.03);
-      box-shadow: 0 5px 12px rgba(9, 42, 73, 0.16);
-    }
-  }
-
-  .ministerios-indicators {
-    display: flex;
-    justify-content: center;
-    margin-top: 0.8rem;
-    gap: 0.5rem;
-  }
-
-  .ministerios-indicators span {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background-color: #bfd8f0;
-    cursor: pointer;
-    transition: background-color 0.25s ease, transform 0.25s ease;
-  }
-
-  .ministerios-indicators span.active {
-    background-color: #ffffff;
-    transform: scale(1.1);
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
   }
 }
 
-.reforma-section {
-  background-color: #2E6EA6;
-  padding: 3rem 1rem;
+.btn-blue {
+  background: var(--ds-brand);
   color: #fff;
-  text-align: center;
 
-   h1 {
-    margin-top: 0;
-    font-family: 'Anton', sans-serif;
-    font-size: 3rem;
-    font-weight: 900;
-    color: #fff;
-    margin-bottom: 0.5rem;
-    }
-
-  .reforma-conteudo {
-    display: flex;
-    padding: 2rem;
-    align-items: center;
-    justify-content: center;
-    max-width: 1100px;
-    margin: 0 auto;
-    gap: 2rem;
-    flex-wrap: wrap;
-
-    .reforma-description {
-      flex: 1;
-      min-width: 300px;
-
-      p {
-        font-family: 'Poppins', sans-serif;
-        font-size: 1.3rem;
-        line-height: 1.3;
-        text-align:center ;
-      }
-
-      .btn-primary {
-        border-radius: 2rem;
-        padding: 0.8rem 2.2rem;
-        font-size: 1rem;
-        font-weight: 600;
-        margin: 1.5rem auto 0;
-        display: block;
-      }
-    }
-  }
-
-  .carousel-container {
-      width: 100%;
-      max-width: 600px;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      justify-content: center;
-      align-items: center;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0 , 0, 0.2);
-      margin: 0 auto;
-  }
-
-  .carousel-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 1rem;
-  }
-
-  .carousel-slide {
-   display: flex;
-   justify-content: center;
-   align-items: center;
-  }
-
-  .carousel-image {
-    width: 100%;
-    height: 100%;
-    max-height: 80vh;
-    object-fit: cover;
-    transition: opacity 0.3s ease-in-out;
-  }
-
-  .carousel-indicators {
-    display: flex;
-    justify-content: center;
-    margin-top: 1rem;
-    gap: 0.5rem;
-  }
-
-  .carousel-indicators span {
-    width: 10px;
-    height: 10px;
-    background-color: #ccc;
-    border-radius: 50%;
-    display: inline-block;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-  .carousel-indicators span.active {
-  background-color: #333;
+  &:hover {
+    background: var(--ds-brand-strong);
   }
 }
 
-.banner-contribua {
+/* ---------- Hero ---------- */
+.hero {
   position: relative;
-  padding: 5.5rem 1rem;
-  background-image: url('/assets/contribua.svg');
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
-  min-height: 360px;
-  display: flex;
+  min-height: 100svh;
+  display: grid;
   align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  padding: 8rem 0 7rem;
+  color: #fff;
+  background:
+    radial-gradient(900px 500px at 85% 10%, rgba(143, 193, 240, 0.28), transparent 60%),
+    linear-gradient(160deg, rgba(15, 42, 67, 0.88), rgba(31, 88, 138, 0.8)),
+    repeating-linear-gradient(135deg, #1b4c75 0 18px, #1d5280 18px 36px);
 
+  > .wrap {
+    width: 100%;
+  }
+}
+
+.hero-year {
+  font: 700 1rem var(--ds-font-head);
+  color: var(--ds-sky);
+  letter-spacing: 0.3em;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 7.5vw, 5rem);
+  font-weight: 800;
+  margin: 0.8rem 0 0.4rem;
+  max-width: 14ch;
+
+  span {
+    color: var(--ds-sky);
+  }
+}
+
+.hero-sub {
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  font-weight: 300;
+  max-width: 34ch;
+  margin: 0 0 1.2rem;
+}
+
+.verse {
+  font-size: 0.95rem;
+  opacity: 0.88;
+  max-width: 52ch;
+  border-left: 3px solid var(--ds-flame);
+  padding-left: 1rem;
+  margin: 0 0 2rem;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+/* ---------- Faixa de horários ---------- */
+.hours {
+  margin-top: -4.2rem;
+  padding: 0 0 1rem;
+  position: relative;
+  z-index: 5;
+  scroll-margin-top: 5rem;
+}
+
+.hours-card {
+  background: #fff;
+  border-radius: var(--ds-radius);
+  box-shadow: var(--ds-shadow);
+  padding: 1.6rem;
+}
+
+.hours-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1.2rem;
+}
+
+.hour {
+  border-left: 3px solid var(--ds-flame);
+  padding-left: 0.9rem;
+
+  small {
+    display: block;
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.15rem;
+  }
+
+  b {
+    display: block;
+    font: 700 1.5rem var(--ds-font-head);
+    color: var(--ds-brand-strong);
+  }
+
+  span {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--ds-muted);
+    line-height: 1.35;
+  }
+}
+
+.hours-link {
+  display: block;
+  margin-top: 1.2rem;
+  text-align: right;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ds-brand-strong);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* ---------- Primeira vez ---------- */
+.first {
+  background: var(--ds-bg-soft);
+}
+
+.cards3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin-top: 2.6rem;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius);
+  padding: 1.8rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--ds-shadow);
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--ds-muted);
+    font-size: 0.96rem;
+  }
+}
+
+.icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  background: linear-gradient(135deg, #e4f0fb, #cfe3f5);
+  margin-bottom: 1.1rem;
+}
+
+.first-cta {
+  margin-top: 2.2rem;
+}
+
+/* ---------- Pastores ---------- */
+.pastors-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.pastors-photo {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+
+  /* Anel suave em azul, deslocado, no lugar do círculo vermelho antigo. */
   &::before {
     content: '';
     position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(110deg, rgba(17, 54, 92, 0.74) 0%, rgba(22, 71, 117, 0.58) 42%, rgba(30, 98, 160, 0.32) 100%),
-      radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.14), transparent 54%);
-    pointer-events: none;
+    inset: -14px;
+    border-radius: 50%;
+    border: 2px solid var(--ds-line);
+    background: linear-gradient(160deg, #e4f0fb, #cfe3f5);
+    z-index: 0;
   }
 
-  .banner-content-contribua {
+  img {
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 0 1rem;
-    color: #ffffff;
-    display: grid;
-    gap: 1.4rem 2.2rem;
-    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
-    align-items: center;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid #fff;
+    box-shadow: var(--ds-shadow);
+  }
+}
 
-    .contribua-text {
-      max-width: 700px;
-      text-align: left;
+.pastors-text {
+  p {
+    color: var(--ds-muted);
+  }
 
-      .contribua-kicker {
-        display: inline-flex;
-        align-items: center;
-        border: 1px solid rgba(255, 255, 255, 0.45);
-        border-radius: 999px;
-        padding: 0.3rem 0.85rem;
-        font-family: 'Poppins', sans-serif;
-        font-size: 0.82rem;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #edf6ff;
-        margin-bottom: 0.9rem;
-        background: rgba(255, 255, 255, 0.12);
-      }
+  blockquote {
+    margin: 1.6rem 0 0;
+    padding: 1.2rem 1.4rem;
+    background: var(--ds-bg-soft);
+    border-radius: 14px;
+    border-left: 4px solid var(--ds-flame);
+    font-style: italic;
+  }
+}
 
-      h2 {
-        font-family: 'Anton', sans-serif;
-        text-transform: uppercase;
-        font-size: clamp(1.9rem, 3vw, 2.6rem);
-        line-height: 1.12;
-        margin: 0 0 0.9rem;
-        color: #ffffff;
-        text-shadow: 0 8px 22px rgba(2, 15, 28, 0.48);
-      }
+/* ---------- Ministérios ---------- */
+.ministerios {
+  background: var(--ds-navy);
+  color: #fff;
 
-      p {
-        margin: 0;
-        font-family: 'Poppins', sans-serif;
-        font-size: 1rem;
-        line-height: 1.58;
-        color: #e8f2fb;
-      }
+  .eyebrow,
+  .tag {
+    color: var(--ds-sky);
+  }
 
-      strong {
-        display: inline-block;
-        margin: 0.6rem 0 1rem;
-        font-family: 'Sora', sans-serif;
-        font-size: 0.95rem;
-        letter-spacing: 0.03em;
-        color: #ffffff;
-      }
+  .section-sub {
+    color: #b9cde0;
+  }
+}
 
-      .contribua-support-text {
-        color: #d2e6f8;
-        font-size: 0.95rem;
-        max-width: 520px;
-      }
-    }
+.m-grid {
+  list-style: none;
+  margin: 2.6rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
 
-    .contribua-card-wrap {
-      display: flex;
-      justify-content: flex-end;
-    }
+.m-card {
+  position: relative;
+  padding: 1.6rem;
+  border-radius: var(--ds-radius);
+  background: var(--ds-navy-soft);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
 
-    .contribua-card {
-      width: min(330px, 100%);
-      border-radius: 20px;
-      padding: 1.4rem 1.2rem 1.2rem;
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 250, 255, 0.88) 100%);
-      border: 1px solid rgba(194, 220, 244, 0.72);
-      box-shadow: 0 18px 34px rgba(7, 27, 46, 0.26);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.7rem;
-      text-align: left;
+  &:hover {
+    transform: translateY(-5px);
+    border-color: var(--ds-sky);
+  }
 
-      .contribua-image {
-        width: 50px;
-        height: 50px;
-        margin-bottom: 0.2rem;
-      }
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
 
-      h3 {
-        margin: 0;
-        font-family: 'Sora', sans-serif;
-        font-size: 1.3rem;
-        font-weight: 700;
-        color: #184a76;
-      }
+  h3 {
+    font-size: 1.25rem;
+    margin: 0.5rem 0 0.9rem;
+  }
 
-      p {
-        margin: 0;
-        font-family: 'Poppins', sans-serif;
-        font-size: 0.95rem;
-        line-height: 1.5;
-        color: #325b82;
-      }
+  p {
+    margin: 0;
+    color: #b9cde0;
+    font-size: 0.9rem;
+  }
+}
 
-      .button-contribua {
-        border-radius: 999px;
-        padding: 0.68rem 1.35rem;
-        font-size: 0.95rem;
-        font-weight: 600;
-        margin-top: 0.3rem;
-      }
+.m-emoji {
+  position: absolute;
+  right: -0.4rem;
+  top: -0.6rem;
+  font-size: 4.4rem;
+  opacity: 0.1;
+}
+
+/* ---------- Aniversariantes ---------- */
+.aniversariantes-status {
+  margin: 2rem auto 0;
+  max-width: 520px;
+  text-align: center;
+  background: var(--ds-bg-soft);
+  border: 1px solid var(--ds-line);
+  border-radius: 12px;
+  padding: 0.9rem;
+  color: var(--ds-muted);
+
+  &.error {
+    background: #fdf0f0;
+    border-color: #f0c4c4;
+    color: #8a2a2a;
+  }
+
+  p {
+    margin: 0 0 0.6rem;
+  }
+}
+
+.btn-retry {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  background: var(--ds-brand);
+  color: #fff;
+  font: 600 0.88rem var(--ds-font-body);
+  cursor: pointer;
+}
+
+.aniversariantes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.4rem;
+}
+
+.aniversariante-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: #fff;
+  border: 1px solid var(--ds-line);
+  border-radius: 999px;
+  padding: 0.6rem 1.5rem 0.6rem 0.6rem;
+  box-shadow: 0 4px 14px rgba(15, 42, 67, 0.06);
+}
+
+.aniversariante-avatar {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &.sem-foto {
+    color: #fff;
+    font: 700 1.1rem var(--ds-font-head);
+    background: linear-gradient(135deg, var(--ds-brand), var(--ds-brand-strong));
+  }
+}
+
+.aniversariante-info {
+  h3 {
+    font-size: 0.98rem;
+    letter-spacing: 0;
+  }
+
+  .meta {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--ds-muted);
+
+    .data {
+      font-weight: 600;
+      color: var(--ds-brand-strong);
     }
   }
 }
 
-@media (max-width:600px){
-  .banner-crescimento .banner-content h2 {font-size: 3rem;}
-  .banner-crescimento .banner-content h1 {font-size: 1.55rem;}
-  .banner-crescimento .banner-content p {font-size: 1rem; line-height: 1.45;}
-  .banner-crescimento .banner-content strong {font-size: 0.95rem;}
-  .banner-crescimento {padding: 2.1rem 0.75rem; min-height: 260px; margin-top: 60px;}
+/* ---------- Reforma + Contribuição ---------- */
+.split-section {
+  padding-top: 0;
 }
 
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
 
-@media screen and (max-width: 800px) {
+.panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  min-height: 380px;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
 
-    .pastores-section {
-      padding: 2rem 1rem;
-
-      h1 {
-        font-size: 2rem;
-      }
-
-      .pastores-layout {
-       grid-template-columns: 1fr;
-       gap: 1.15rem;
-
-       .pastores-texto {
-          text-align: center;
-
-          h3 {
-          font-size: 1.2rem;
-          }
-
-          p {
-            font-size: 0.98rem;
-            line-height: 1.55;
-          }
-        }
-      }
-
-      .pastores-quote p {
-        font-size: 0.96rem;
-        line-height: 1.5;
-      }
-    }
-
-    .pastores-section .pastores-content {
-      padding: 1.35rem 1rem;
-    }
-
-    .reforma-section h1 {
-      font-size: 1.95rem;
-    }
-
-
-
+  h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin: 0.5rem 0 0.8rem;
   }
 
-@media (max-width: 900px) {
-    .ministerios {
-      .ministerios-header h1 {
-        font-size: 2.1rem;
-      }
-
-      .ministerios-header p {
-        font-size: 0.95rem;
-      }
-
-      .ministerios-carousel {
-        gap: 0.35rem;
-        width: min(100%, 360px);
-        max-width: 360px;
-        grid-template-columns: 30px minmax(0, 1fr) 30px;
-      }
-
-      .ministerios-cards {
-        grid-template-columns: 1fr;
-        width: 100%;
-        min-width: 0;
-      }
-
-      .ministerio-card .ministerio-titulo {
-        font-size: 1.45rem;
-        min-width: 0;
-      }
-
-      .ministerios-arrow {
-        width: 30px;
-        height: 30px;
-        justify-self: center;
-      }
-    }
-
-    .banner-contribua .banner-content-contribua {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      padding: 0 0.75rem;
-    }
-
-    .banner-contribua .banner-content-contribua .contribua-text {
-      max-width: 100%;
-      text-align: left;
-    }
-
-    .banner-contribua .banner-content-contribua .contribua-text p {
-      font-size: 0.95rem;
-      line-height: 1.55;
-    }
-
-    .banner-contribua .banner-content-contribua .contribua-text .contribua-support-text {
-      margin: 0 auto;
-      font-size: 0.88rem;
-    }
-
-    .banner-contribua .banner-content-contribua .contribua-card-wrap {
-      width: 100%;
-      justify-content: center;
-    }
-
-    .banner-contribua .banner-content-contribua .contribua-card {
-      width: min(360px, 100%);
-    }
-
-    .programacao .agenda-carousel {
-      grid-template-columns: auto 1fr auto;
-      gap: 0.45rem;
-      max-width: 360px;
-    }
-
-    .programacao .agenda-grid {
-      grid-template-columns: 1fr;
-      max-width: 360px;
-    }
-
-    .programacao .agenda-arrow {
-      width: 30px;
-      height: 30px;
-      font-size: 1rem;
-    }
-
-    .programacao h2 {
-      font-size: 2rem;
-      margin-bottom: 1.4rem;
-    }
-
-    .programacao .agenda-card {
-      min-height: 112px;
-      padding: 0.85rem;
-    }
-
-    .programacao .agenda-dia {
-      font-size: 0.96rem;
-    }
-
-    .programacao .agenda-hora {
-      font-size: 0.84rem;
-      min-width: 58px;
-      padding: 0.15rem 0.58rem;
-    }
-
-    .programacao .agenda-evento {
-      font-size: 0.94rem;
-      line-height: 1.35;
-    }
-
-    .programacao .programacao-content p {
-      font-size: 0.94rem;
-      line-height: 1.45;
-    }
-
-    .aniversariantes h2 {
-      font-size: 1.9rem;
-    }
-
-    .aniversariantes .aniversariantes-subtitle {
-      font-size: 0.92rem;
-    }
-
-    .aniversariantes .aniversariante-info h3 {
-      font-size: 0.95rem;
-    }
-
-    .aniversariantes .aniversariante-info .data,
-    .aniversariantes .aniversariante-info .dias {
-      font-size: 0.74rem;
-    }
-
-    .reforma-section .reforma-conteudo {
-      padding: 1.2rem 0.8rem;
-      gap: 1.2rem;
-    }
-
-    .reforma-section .reforma-conteudo .reforma-description p {
-      font-size: 0.96rem;
-      line-height: 1.55;
-    }
+  p {
+    margin: 0 0 1.2rem;
+    max-width: 42ch;
   }
 
-@media (max-width: 480px) {
-    .banner-crescimento .banner-content h2 {
-      font-size: 2.5rem;
-    }
+  .eyebrow {
+    color: inherit;
+    opacity: 0.85;
+  }
+}
 
-    .banner-crescimento .banner-content h1 {
-      font-size: 1.35rem;
-    }
+.panel-body {
+  position: relative;
+  z-index: 1;
+  padding: 2.4rem;
+  width: 100%;
+}
 
-    .programacao h2,
-    .pastores-section h1,
-    .aniversariantes h2,
-    .reforma-section h1,
-    .ministerios .ministerios-header h1 {
-      font-size: 1.7rem;
-    }
+.panel-reforma {
+  background: var(--ds-navy);
 
-    .programacao .agenda-carousel {
-      max-width: 330px;
-    }
-
-    .programacao .btn.btn-primary {
-      font-size: 0.92rem;
-      padding: 0.7rem 1.7rem;
-    }
-
-    .aniversariantes .aniversariantes-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .banner-contribua .banner-content-contribua {
-      padding: 0 0.6rem;
-    }
-
-    .banner-contribua .banner-content-contribua .contribua-text h2 {
-      font-size: 1.3rem;
-      line-height: 1.2;
-    }
-
-    .banner-contribua .banner-content-contribua .contribua-card {
-      padding: 1.1rem 1rem 1rem;
-    }
-
-    .banner-contribua .banner-content-contribua .contribua-card h3 {
-      font-size: 1.15rem;
-    }
+  .panel-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 42, 67, 0.15), rgba(15, 42, 67, 0.92));
+  }
+}
 
+.carousel-indicators {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 1.4rem;
 
+  button {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
 
+    &.active {
+      background: #fff;
+      width: 22px;
+      border-radius: 999px;
+    }
 
+    &:focus-visible {
+      outline: 2px solid var(--ds-sky);
+      outline-offset: 3px;
+    }
+  }
+}
 
+.panel-give {
+  background: linear-gradient(150deg, var(--ds-brand), var(--ds-brand-strong));
+}
 
+.give-verse strong {
+  display: block;
+  margin-top: 0.3rem;
+}
 
+/* ---------- CTA final ---------- */
+.visit-cta {
+  background: var(--ds-navy);
+  color: #fff;
+  padding: 4rem 0;
+
+  h2 {
+    font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+    margin-bottom: 1.4rem;
+  }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 960px) {
+  .cards3,
+  .m-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pastors-grid,
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .pastors-grid {
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 700px) {
+  :host section {
+    padding: 4rem 0;
+  }
+
+  .hero {
+    padding: 7rem 0 6rem;
+  }
+
+  .cards3,
+  .m-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hours-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .panel-body {
+    padding: 1.6rem;
+  }
+
+  .aniversariante-card {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .card,
+  .m-card {
+    transition: none;
+  }
+}
