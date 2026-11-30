@@ -25,6 +25,7 @@ export class SeoService {
 
     this.title.setTitle(data.title);
     this.meta.updateTag({ name: 'description', content: data.description });
+    this.meta.updateTag({ name: 'robots', content: data.noindex ? 'noindex, nofollow' : 'index, follow' });
     this.meta.updateTag({ property: 'og:title', content: data.title });
     this.meta.updateTag({ property: 'og:description', content: data.description });
     this.meta.updateTag({ property: 'og:type', content: type });

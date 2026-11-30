@@ -277,6 +277,19 @@ export const routes: Routes = [
     }
   },
   {
+    path: 'admin',
+    loadComponent: () =>
+      import('./views/admin/admin-aniversariantes.component').then((m) => m.AdminAniversariantesComponent),
+    data: {
+      seo: {
+        title: 'Administração | IEAD Jardim Todos os Santos',
+        description: 'Área restrita para administração do site.',
+        canonicalPath: '/admin',
+        noindex: true
+      } satisfies SeoData
+    }
+  },
+  {
     path: 'atualizacoes',
     loadComponent: () =>
       import('./views/atualizacoes/atualizacoes.component').then((m) => m.AtualizacoesComponent),

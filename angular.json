@@ -42,6 +42,19 @@
               "src/styles.scss"
             ],
             "scripts": [],
+            "allowedCommonJsDependencies": [
+              "exceljs",
+              "unzipper",
+              "tmp",
+              "jszip",
+              "fast-csv",
+              "dayjs",
+              "dayjs/plugin/customParseFormat",
+              "dayjs/plugin/utc",
+              "saxes",
+              "archiver",
+              "readable-stream"
+            ],
             "server": "src/main.server.ts",
             "prerender": true,
             "ssr": {
