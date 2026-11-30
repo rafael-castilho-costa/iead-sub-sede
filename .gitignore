@@ -37,6 +37,12 @@ yarn-error.log
 testem.log
 /typings
 
+# Secrets / Vercel local
+.env
+.env.*
+.vercel
+.dev-api
+
 # System files
 .DS_Store
 Thumbs.db

@@ -1,0 +1,105 @@
+<main class="admin-page">
+  <header class="admin-hero">
+    <h1>Administração</h1>
+    <p>Atualize a lista de aniversariantes exibida na página inicial.</p>
+  </header>
+
+  <p class="status" *ngIf="estado === 'verificando'">Verificando acesso...</p>
+
+  <!-- Login -->
+  <section class="card login" *ngIf="estado === 'login'">
+    <h2>Acesso restrito</h2>
+    <form (ngSubmit)="entrar()" autocomplete="off">
+      <label for="senha">Senha</label>
+      <input
+        id="senha"
+        name="senha"
+        type="password"
+        [(ngModel)]="senha"
+        autocomplete="current-password"
+        [disabled]="entrando"
+        required
+      />
+      <p class="feedback erro" role="alert" *ngIf="erroLogin">{{ erroLogin }}</p>
+      <button type="submit" class="btn" [disabled]="!senha || entrando">
+        {{ entrando ? 'Entrando...' : 'Entrar' }}
+      </button>
+    </form>
+  </section>
+
+  <!-- Painel -->
+  <ng-container *ngIf="estado === 'painel'">
+    <section class="card">
+      <div class="card-head">
+        <h2>1. Enviar planilha</h2>
+        <button type="button" class="btn btn-link" (click)="sair()">Sair</button>
+      </div>
+
+      <p class="help">
+        Arquivo <strong>.xlsx</strong> com uma aba por mês (Janeiro a Dezembro), nome na coluna
+        <strong>B</strong> e data de nascimento na coluna <strong>D</strong>, a partir da linha
+        <strong>4</strong>.
+      </p>
+
+      <label class="file-picker">
+        <input type="file" accept=".xlsx" (change)="aoSelecionarArquivo($event)" [disabled]="lendo || publicando" />
+        <span class="btn">Escolher planilha</span>
+        <span class="file-name">{{ arquivoNome || 'Nenhum arquivo selecionado' }}</span>
+      </label>
+
+      <label class="check">
+        <input type="checkbox" [(ngModel)]="forcarMesDaAba" (ngModelChange)="alterarOpcao()" [disabled]="lendo || publicando" />
+        Se o mês da data diferir da aba, usar o mês da aba
+      </label>
+
+      <p class="status" *ngIf="lendo">Lendo planilha...</p>
+      <p class="feedback erro" role="alert" *ngIf="erroArquivo">{{ erroArquivo }}</p>
+    </section>
+
+    <section class="card" *ngIf="itens.length">
+      <h2>2. Conferir e publicar</h2>
+      <p class="summary">
+        <strong>{{ itens.length }}</strong> aniversariantes encontrados.
+        Esta lista <strong>substituirá</strong> a atual no site.
+      </p>
+
+      <details class="avisos" *ngIf="avisos.length" open>
+        <summary>{{ avisos.length }} aviso(s) na planilha</summary>
+        <ul>
+          <li *ngFor="let aviso of avisos">{{ aviso }}</li>
+        </ul>
+      </details>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Data</th>
+              <th scope="col">Nome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of itens">
+              <td>{{ formatarData(item.data) }}</td>
+              <td>{{ item.nome }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="feedback erro" role="alert" *ngIf="erroPublicacao">{{ erroPublicacao }}</p>
+
+      <div class="feedback ok" role="status" *ngIf="resultado">
+        <ng-container *ngIf="resultado.alterado; else semMudanca">
+          Lista publicada ({{ resultado.total }} registros). O site será atualizado em alguns minutos,
+          quando o novo deploy terminar.
+        </ng-container>
+        <ng-template #semMudanca>A lista enviada é idêntica à que já está no site. Nada foi alterado.</ng-template>
+      </div>
+
+      <button type="button" class="btn" (click)="publicar()" [disabled]="publicando || !!resultado">
+        {{ publicando ? 'Publicando...' : 'Publicar no site' }}
+      </button>
+    </section>
+  </ng-container>
+</main>
