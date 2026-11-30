@@ -1,0 +1,15 @@
+{
+  // Config exclusiva das Vercel Functions. Sem ela, a Vercel usa o tsconfig.json da raiz (Angular,
+  // module ES2022) e gera ESM num pacote CommonJS, o que derruba a função com HTTP 500.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "strict": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["./**/*.ts"]
+}
