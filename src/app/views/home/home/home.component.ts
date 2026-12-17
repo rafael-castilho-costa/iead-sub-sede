@@ -200,11 +200,15 @@ export class HomeComponent implements OnInit, OnDestroy {
       return 'Ontem';
     }
 
-    if (item.diasRelativos < 0) {
-      return `Há ${Math.abs(item.diasRelativos)} dia(s)`;
+    if (item.diasRelativos === 1) {
+      return 'Amanhã';
     }
 
-    return `Em ${item.diasRelativos} dia(s)`;
+    if (item.diasRelativos < 0) {
+      return `Há ${Math.abs(item.diasRelativos)} dias`;
+    }
+
+    return `Em ${item.diasRelativos} dias`;
   }
 
   private filtrarAniversariantesDaSemana(items: AniversarianteItem[]): AniversarianteDaSemana[] {
