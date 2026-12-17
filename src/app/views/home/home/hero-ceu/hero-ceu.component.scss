@@ -1,0 +1,47 @@
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ceu {
+  position: absolute;
+  inset: 0;
+}
+
+.estrela {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 1px rgba(143, 193, 240, 0.65);
+  opacity: 0.25;
+  animation: cintilar var(--dur, 5s) ease-in-out var(--atraso, 0s) infinite;
+}
+
+@keyframes cintilar {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: var(--brilho, 0.9);
+    transform: scale(1.15);
+  }
+}
+
+/* Celular: menos estrelas para não poluir nem pesar */
+@media (max-width: 700px) {
+  .estrela:nth-child(2n) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .estrela {
+    animation: none;
+    opacity: 0.6;
+  }
+}

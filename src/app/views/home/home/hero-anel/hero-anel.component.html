@@ -1,0 +1,11 @@
+<div class="palco" aria-hidden="true">
+  @for (foto of fotos; track foto) {
+    <div class="card"><img [src]="foto" alt="" width="360" height="270" loading="lazy" decoding="async" /></div>
+  }
+</div>
+
+@if (!reduzido()) {
+  <button type="button" class="pausa" (click)="alternarPausa()" [attr.aria-pressed]="pausado()">
+    {{ pausado() ? 'Retomar animação' : 'Pausar animação' }}
+  </button>
+}

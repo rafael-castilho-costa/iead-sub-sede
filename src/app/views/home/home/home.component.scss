@@ -124,15 +124,38 @@
   position: relative;
   min-height: 100svh;
   display: grid;
-  align-items: center;
+  align-content: center;
+  row-gap: 1rem;
+  overflow-x: clip; /* o anel desliza para fora da tela sem gerar rolagem horizontal */
   padding: 8rem 0 7rem;
   color: #fff;
+  isolation: isolate;
+  /* Fundo: degradê profundo + luzes suaves (sem listras) */
   background:
-    radial-gradient(900px 500px at 85% 10%, rgba(143, 193, 240, 0.28), transparent 60%),
-    linear-gradient(160deg, rgba(15, 42, 67, 0.88), rgba(31, 88, 138, 0.8)),
-    repeating-linear-gradient(135deg, #1b4c75 0 18px, #1d5280 18px 36px);
+    radial-gradient(900px 520px at 88% 6%, rgba(143, 193, 240, 0.3), transparent 62%),
+    radial-gradient(700px 520px at 4% 38%, rgba(46, 110, 166, 0.5), transparent 66%),
+    radial-gradient(75% 38% at 50% 84%, rgba(143, 193, 240, 0.22), transparent 72%),
+    linear-gradient(168deg, #0a2036 0%, #11375a 46%, #1d5686 100%);
+
+  /* Órbitas finas atrás do anel: reforçam a ideia de "globo" sem competir com as fotos */
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 3.5rem;
+    width: min(1500px, 140vw);
+    height: clamp(300px, 36vw, 480px);
+    transform: translateX(-50%);
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse closest-side, transparent 97%, rgba(143, 193, 240, 0.2) 98%, transparent 99%) center / 100% 100% no-repeat,
+      radial-gradient(ellipse closest-side, transparent 97%, rgba(143, 193, 240, 0.15) 98%, transparent 99%) center / 76% 76% no-repeat,
+      radial-gradient(ellipse closest-side, transparent 97%, rgba(143, 193, 240, 0.1) 98%, transparent 99%) center / 54% 54% no-repeat;
+  }
 
   > .wrap {
+    position: relative;
     width: 100%;
   }
 }

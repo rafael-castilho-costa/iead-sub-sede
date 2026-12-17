@@ -1,0 +1,14 @@
+<div class="ceu" aria-hidden="true">
+  @for (e of estrelas; track $index) {
+    <i
+      class="estrela"
+      [style.left.%]="e.x"
+      [style.top.%]="e.y"
+      [style.width.px]="e.tam"
+      [style.height.px]="e.tam"
+      [style.--dur]="e.dur + 's'"
+      [style.--atraso]="e.atraso + 's'"
+      [style.--brilho]="e.brilho"
+    ></i>
+  }
+</div>

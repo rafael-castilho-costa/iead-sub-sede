@@ -1,5 +1,8 @@
 ﻿<!-- HERO -->
 <section class="hero" aria-labelledby="hero-titulo">
+  <!-- Céu decorativo: estrelas -->
+  <app-hero-ceu></app-hero-ceu>
+
   <div class="wrap">
     <span class="hero-year">2026</span>
     <h1 id="hero-titulo">O Ano de <span>Efraim</span></h1>
@@ -13,6 +16,9 @@
       <a class="btn btn-ghost" [routerLink]="['/contribuicao']">Contribuir</a>
     </div>
   </div>
+
+  <!-- Animação em anel (abaixo do texto) -->
+  <app-hero-anel class="hero-anel"></app-hero-anel>
 </section>
 
 <!-- HORÁRIOS (dados de agendaSemanal) -->

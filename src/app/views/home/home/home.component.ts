@@ -7,6 +7,8 @@ import { RouterModule } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 
 import { AniversarianteItem, HomeAniversariantesService } from './home-aniversariantes.service';
+import { HeroAnelComponent } from './hero-anel/hero-anel.component';
+import { HeroCeuComponent } from './hero-ceu/hero-ceu.component';
 
 Swiper.use([Navigation, Pagination, Autoplay]);
 
@@ -32,7 +34,7 @@ interface AniversarianteDaSemana extends AniversarianteItem {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, HeroAnelComponent, HeroCeuComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
