@@ -25,7 +25,7 @@
   .titulo-section-liderancas {
     margin: 0;
     color: var(--brand);
-    font-family: 'Anton', sans-serif;
+    font-family: var(--ds-font-head);
     font-size: clamp(2rem, 2.8vw, 2.8rem);
     letter-spacing: 0.02em;
   }

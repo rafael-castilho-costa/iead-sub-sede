@@ -15,7 +15,7 @@
 
   h1 {
     margin: 0;
-    font-family: 'Anton', sans-serif;
+    font-family: var(--ds-font-head);
     font-size: clamp(2.2rem, 3vw, 2.9rem);
     color: var(--brand);
     letter-spacing: 0.02em;

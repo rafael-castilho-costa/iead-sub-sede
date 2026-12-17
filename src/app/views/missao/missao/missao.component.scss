@@ -20,7 +20,7 @@
     border-radius: 999px;
     padding: 0.28rem 0.78rem;
     font-family: 'Poppins', sans-serif;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -30,7 +30,7 @@
 
   h1 {
     margin: 0.6rem 0 0;
-    font-family: 'Anton', sans-serif;
+    font-family: var(--ds-font-head);
     font-size: clamp(2.2rem, 3vw, 2.9rem);
     color: var(--brand);
     letter-spacing: 0.02em;
@@ -116,7 +116,7 @@
   h2 {
     margin: 0;
     text-align: center;
-    font-family: 'Anton', sans-serif;
+    font-family: var(--ds-font-head);
     font-size: 2rem;
     color: var(--brand);
   }

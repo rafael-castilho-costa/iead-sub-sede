@@ -14,7 +14,7 @@
 
   h1 {
     margin: 0 0 0.8rem;
-    font-family: 'Anton', sans-serif;
+    font-family: var(--ds-font-head);
     font-size: 2.8rem;
     color: #2e6ea6;
     letter-spacing: 0.03em;
@@ -82,8 +82,8 @@
   strong {
     font-family: 'Sora', sans-serif;
     color: #0f3960;
-    font-size: 1rem;
-    word-break: break-all;
+    font-size: clamp(0.72rem, 3.1vw, 1rem);
+    overflow-wrap: anywhere;
   }
 }
 

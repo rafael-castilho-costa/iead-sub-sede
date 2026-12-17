@@ -22,7 +22,7 @@
     margin: 0;
     text-align: center;
     color: var(--brand);
-    font-family: 'Anton', sans-serif;
+    font-family: var(--ds-font-head);
     font-size: clamp(2rem, 2.8vw, 2.6rem);
     letter-spacing: 0.02em;
   }
@@ -206,7 +206,7 @@ button:disabled {
   color: #123f6d;
   padding: 0.2rem 0.32rem;
   font-family: 'Poppins', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -228,7 +228,7 @@ button:disabled {
 .calendar-more {
   margin-top: 0.05rem;
   font-family: 'Poppins', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   color: #34567b;
 }
 
@@ -333,7 +333,7 @@ button:disabled {
     display: block;
     line-height: 1;
     font-size: 2.1rem;
-    font-family: 'Anton', sans-serif;
+    font-family: var(--ds-font-head);
   }
 
   .month {
