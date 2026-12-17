@@ -26,6 +26,11 @@ export class AdminAniversariantesService {
     return this.http.post('/api/admin/logout', {});
   }
 
+  /** Lista atualmente publicada no site (mesmo arquivo lido pela home). */
+  carregarAtual(): Observable<AniversarianteImportado[]> {
+    return this.http.get<AniversarianteImportado[]>('assets/data/aniversariantes.json');
+  }
+
   publicar(itens: AniversarianteImportado[]): Observable<ResultadoPublicacao> {
     return this.http.post<ResultadoPublicacao>('/api/admin/aniversariantes', itens);
   }

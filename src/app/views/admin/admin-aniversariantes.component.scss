@@ -232,3 +232,152 @@ table {
     width: 6rem;
   }
 }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.status-pill {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: #effaf1;
+  border: 1px solid #bfe3c6;
+  color: #1f5d2f;
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  &.pendente {
+    background: #fffaf0;
+    border-color: #f0dfb5;
+    color: #7a5a12;
+  }
+}
+
+.manual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.7rem;
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+
+    &.grow {
+      flex: 1 1 220px;
+    }
+
+    &.dia input {
+      width: 5rem;
+    }
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  input,
+  select {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #c8dbef;
+    border-radius: 10px;
+    font: inherit;
+    background: #fff;
+  }
+}
+
+.filtro {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.7rem;
+  border: 1px solid #c8dbef;
+  border-radius: 10px;
+  font: inherit;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.btn-outline {
+  background: #fff;
+  color: var(--brand-strong);
+  border: 1px solid var(--brand);
+
+  &:hover:not(:disabled) {
+    background: #eef5fc;
+  }
+}
+
+.col-acao {
+  text-align: right;
+  width: 11rem;
+  white-space: nowrap;
+}
+
+.btn-editar,
+.btn-remover {
+  margin-left: 0.7rem;
+}
+
+.btn-editar {
+  background: transparent;
+  border: 0;
+  color: #1f5f99;
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.edit-data {
+  white-space: nowrap;
+
+  input {
+    width: 4rem;
+  }
+
+  input,
+  select {
+    font: inherit;
+    padding: 0.25rem 0.4rem;
+    border: 1px solid #b9d0e6;
+    border-radius: 6px;
+    margin-right: 0.3rem;
+  }
+}
+
+.edit-nome {
+  width: 100%;
+  font: inherit;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid #b9d0e6;
+  border-radius: 6px;
+}
+
+.btn-remover {
+  background: transparent;
+  border: 0;
+  color: #8a2a2a;
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

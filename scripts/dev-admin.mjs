@@ -38,6 +38,12 @@ if (existsSync(envPath)) {
   }
 }
 
+// Local: entra no painel sem senha. Use --com-senha para exigir login como em produção.
+if (!args.has('--com-senha')) {
+  process.env.DEV_ADMIN_SEM_SENHA = '1';
+  console.log('[dev] Painel liberado SEM senha (apenas local). Use --com-senha para exigir login.');
+}
+
 if (!process.env.ADMIN_PASSWORD) {
   process.env.ADMIN_PASSWORD = 'teste';
   console.log('[dev] ADMIN_PASSWORD não definida; usando a senha de teste: teste');
@@ -62,6 +68,50 @@ execSync(
   { cwd: root, stdio: 'inherit' }
 );
 
+// ---- Arquivo de dados que o site lê ----
+// No modo simulado, a publicação também grava aqui para a home local refletir a mudança.
+// Para não vazar para produção: o arquivo é marcado como "skip-worktree" (o git o ignora em
+// status/add/commit) e é restaurado ao estado do git quando este script encerra.
+const arquivoDados = 'src/assets/data/aniversariantes.json';
+const arquivoDadosAbs = join(root, arquivoDados);
+let protegido = false;
+
+function git(comando) {
+  return execSync(`git ${comando}`, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] }).toString();
+}
+
+function protegerArquivoDeDados() {
+  if (protegido) return;
+  // Recusa se já houver alterações não commitadas nele (para não perder trabalho ao restaurar).
+  if (git(`status --porcelain -- ${arquivoDados}`).trim()) {
+    throw new Error(`${arquivoDados} tem alterações não commitadas; commite ou descarte antes de usar o modo simulado.`);
+  }
+  git(`update-index --skip-worktree ${arquivoDados}`);
+  protegido = true;
+}
+
+function restaurarArquivoDeDados() {
+  if (!protegido) return;
+  protegido = false;
+  try {
+    git(`update-index --no-skip-worktree ${arquivoDados}`);
+    git(`checkout -- ${arquivoDados}`);
+    console.log(`[dev] ${arquivoDados} restaurado ao estado do git.`);
+  } catch (e) {
+    console.error(
+      `[dev] Não foi possível restaurar ${arquivoDados}. Rode: git update-index --no-skip-worktree ${arquivoDados} && git checkout -- ${arquivoDados}`
+    );
+  }
+}
+
+if (!usarGitHubReal) {
+  protegerArquivoDeDados();
+  process.on('exit', restaurarArquivoDeDados);
+  for (const sinal of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
+    process.on(sinal, () => process.exit(0));
+  }
+}
+
 // ---- GitHub simulado: intercepta apenas chamadas a api.github.com ----
 if (!usarGitHubReal) {
   const fetchOriginal = globalThis.fetch;
@@ -72,12 +122,14 @@ if (!usarGitHubReal) {
     if ((init.method ?? 'GET') === 'PUT') {
       const { content } = JSON.parse(init.body);
       mkdirSync(devDir, { recursive: true });
-      writeFileSync(saidaMock, Buffer.from(content, 'base64'));
-      console.log(`[dev] publicação simulada gravada em ${saidaMock}`);
+      const bytes = Buffer.from(content, 'base64');
+      writeFileSync(saidaMock, bytes);
+      writeFileSync(arquivoDadosAbs, bytes);
+      console.log(`[dev] publicação simulada gravada em ${saidaMock} e em ${arquivoDados} (só local, ignorado pelo git)`);
       return Response.json({ commit: { html_url: 'http://localhost:3001/commit-simulado' } });
     }
-    if (existsSync(saidaMock)) {
-      const content = readFileSync(saidaMock).toString('base64');
+    if (existsSync(arquivoDadosAbs)) {
+      const content = readFileSync(arquivoDadosAbs).toString('base64');
       return Response.json({ sha: 'simulado', content, encoding: 'base64' });
     }
     return new Response('{}', { status: 404 });
@@ -125,12 +177,20 @@ const servidor = createServer(async (req, res) => {
 
 servidor.listen(API_PORT, '127.0.0.1', () => {
   console.log(`[dev] API em http://localhost:${API_PORT} (GitHub ${usarGitHubReal ? 'REAL' : 'SIMULADO'})`);
-  console.log(`[dev] Senha do painel: ${process.env.ADMIN_PASSWORD === 'teste' ? 'teste' : 'a de ADMIN_PASSWORD no .env.local'}`);
+  if (!process.env.DEV_ADMIN_SEM_SENHA) {
+    console.log(`[dev] Senha do painel: ${process.env.ADMIN_PASSWORD === 'teste' ? 'teste' : 'a de ADMIN_PASSWORD no .env.local'}`);
+  }
 });
 
 if (!somenteApi) {
-  console.log('[dev] Subindo o Angular... abra http://localhost:4200/admin quando ele terminar de compilar.');
-  const ng = spawn('npx', ['ng', 'serve', '--proxy-config', 'proxy.conf.json'], {
+  // NG_PORT (opcional) permite usar outra porta quando a 4200 já está ocupada.
+  const ngPort = /^\d+$/.test(process.env.NG_PORT ?? '') ? process.env.NG_PORT : '4200';
+  console.log(`[dev] Subindo o Angular... abra http://localhost:${ngPort}/admin quando ele terminar de compilar.`);
+  const ngArgs = ['ng', 'serve', '--proxy-config', 'proxy.conf.json'];
+  if (ngPort !== '4200') {
+    ngArgs.push('--port', ngPort);
+  }
+  const ng = spawn('npx', ngArgs, {
     cwd: root,
     stdio: 'inherit',
     shell: true

@@ -52,7 +52,25 @@ function lerCookie(req: VercelRequest, nome: string): string | null {
   return null;
 }
 
+/**
+ * Libera o painel sem senha, SOMENTE no ambiente local (npm run dev:admin).
+ * Exige DEV_ADMIN_SEM_SENHA=1 (definida apenas por scripts/dev-admin.mjs) e é
+ * ignorada se houver qualquer sinal de produção (Vercel / NODE_ENV=production).
+ */
+function bypassLocalAtivo(): boolean {
+  return (
+    process.env['DEV_ADMIN_SEM_SENHA'] === '1' &&
+    !process.env['VERCEL'] &&
+    !process.env['VERCEL_ENV'] &&
+    process.env['NODE_ENV'] !== 'production'
+  );
+}
+
 export function sessaoValida(req: VercelRequest): boolean {
+  if (bypassLocalAtivo()) {
+    return true;
+  }
+
   const token = lerCookie(req, COOKIE_NAME);
   if (!token) {
     return false;

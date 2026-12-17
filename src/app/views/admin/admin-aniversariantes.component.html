@@ -29,12 +29,45 @@
 
   <!-- Painel -->
   <ng-container *ngIf="estado === 'painel'">
-    <section class="card">
-      <div class="card-head">
-        <h2>1. Enviar planilha</h2>
-        <button type="button" class="btn btn-link" (click)="sair()">Sair</button>
-      </div>
+    <div class="topbar">
+      <span class="status-pill" [class.pendente]="alterada">
+        {{ alterada ? 'Alterações não publicadas' : 'Lista igual à do site' }}
+      </span>
+      <button type="button" class="btn btn-link" (click)="sair()">Sair</button>
+    </div>
 
+    <p class="feedback erro" role="alert" *ngIf="erroLista">
+      {{ erroLista }}
+      <button type="button" class="btn btn-link" (click)="carregarLista()">Tentar novamente</button>
+    </p>
+
+    <!-- 1. Cadastro manual -->
+    <section class="card">
+      <h2>1. Adicionar manualmente</h2>
+      <form class="manual" (ngSubmit)="adicionarManual()" autocomplete="off">
+        <div class="field grow">
+          <label for="novoNome">Nome</label>
+          <input id="novoNome" name="novoNome" type="text" maxlength="120" [(ngModel)]="novoNome" [disabled]="carregandoLista" />
+        </div>
+        <div class="field dia">
+          <label for="novoDia">Dia</label>
+          <input id="novoDia" name="novoDia" type="number" min="1" [max]="diasDoMes" [(ngModel)]="novoDia" [disabled]="carregandoLista" />
+        </div>
+        <div class="field">
+          <label for="novoMes">Mês</label>
+          <select id="novoMes" name="novoMes" [(ngModel)]="novoMes" (ngModelChange)="aoMudarMes()" [disabled]="carregandoLista">
+            <option *ngFor="let mes of meses; let i = index" [ngValue]="i + 1">{{ mes }}</option>
+          </select>
+        </div>
+        <button type="submit" class="btn" [disabled]="carregandoLista">Adicionar</button>
+      </form>
+      <p class="feedback erro" role="alert" *ngIf="erroManual">{{ erroManual }}</p>
+      <p class="feedback ok" role="status" *ngIf="okManual">{{ okManual }}</p>
+    </section>
+
+    <!-- 2. Planilha -->
+    <section class="card">
+      <h2>2. Importar planilha</h2>
       <p class="help">
         Arquivo <strong>.xlsx</strong> com uma aba por mês (Janeiro a Dezembro), nome na coluna
         <strong>B</strong> e data de nascimento na coluna <strong>D</strong>, a partir da linha
@@ -54,34 +87,111 @@
 
       <p class="status" *ngIf="lendo">Lendo planilha...</p>
       <p class="feedback erro" role="alert" *ngIf="erroArquivo">{{ erroArquivo }}</p>
+
+      <ng-container *ngIf="importados.length">
+        <p class="summary">
+          <strong>{{ importados.length }}</strong> aniversariantes na planilha,
+          <strong>{{ novosNaImportacao }}</strong> ainda não estão na lista.
+        </p>
+
+        <details class="avisos" *ngIf="avisos.length" open>
+          <summary>{{ avisos.length }} aviso(s) na planilha</summary>
+          <ul>
+            <li *ngFor="let aviso of avisos">{{ aviso }}</li>
+          </ul>
+        </details>
+
+        <div class="actions">
+          <button type="button" class="btn" (click)="mesclarImportados()" [disabled]="!novosNaImportacao">
+            Adicionar à lista atual
+          </button>
+          <button type="button" class="btn btn-outline" (click)="substituirPorImportados()">
+            Substituir a lista pela planilha
+          </button>
+        </div>
+      </ng-container>
     </section>
 
-    <section class="card" *ngIf="itens.length">
-      <h2>2. Conferir e publicar</h2>
-      <p class="summary">
-        <strong>{{ itens.length }}</strong> aniversariantes encontrados.
-        Esta lista <strong>substituirá</strong> a atual no site.
+    <!-- 3. Conferir e publicar -->
+    <section class="card">
+      <h2>3. Conferir e publicar</h2>
+
+      <p class="status" *ngIf="carregandoLista">Carregando lista atual...</p>
+
+      <p class="summary" *ngIf="!carregandoLista">
+        <strong>{{ lista.length }}</strong> aniversariantes na lista. Ao publicar, ela
+        <strong>substituirá</strong> a atual no site.
       </p>
 
-      <details class="avisos" *ngIf="avisos.length" open>
-        <summary>{{ avisos.length }} aviso(s) na planilha</summary>
-        <ul>
-          <li *ngFor="let aviso of avisos">{{ aviso }}</li>
-        </ul>
-      </details>
+      <input
+        class="filtro"
+        type="search"
+        placeholder="Buscar por nome"
+        aria-label="Buscar por nome"
+        [(ngModel)]="filtro"
+        name="filtro"
+        *ngIf="lista.length"
+      />
 
-      <div class="table-wrap">
+      <div class="table-wrap" *ngIf="lista.length">
         <table>
           <thead>
             <tr>
               <th scope="col">Data</th>
               <th scope="col">Nome</th>
+              <th scope="col" class="col-acao"><span class="sr-only">Ações</span></th>
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let item of itens">
-              <td>{{ formatarData(item.data) }}</td>
-              <td>{{ item.nome }}</td>
+            <tr *ngFor="let item of listaFiltrada">
+              <ng-container *ngIf="editando !== item; else edicao">
+                <td>{{ formatarData(item.data) }}</td>
+                <td>{{ item.nome }}</td>
+                <td class="col-acao">
+                  <button type="button" class="btn-editar" (click)="editar(item)" [attr.aria-label]="'Editar ' + item.nome">
+                    Editar
+                  </button>
+                  <button type="button" class="btn-remover" (click)="remover(item)" [attr.aria-label]="'Remover ' + item.nome">
+                    Remover
+                  </button>
+                </td>
+              </ng-container>
+
+              <ng-template #edicao>
+                <td class="edit-data">
+                  <input
+                    type="number"
+                    name="editDia"
+                    min="1"
+                    [max]="diasDoMesEdicao"
+                    [(ngModel)]="editDia"
+                    aria-label="Dia"
+                  />
+                  <select name="editMes" [(ngModel)]="editMes" (ngModelChange)="aoMudarMesEdicao()" aria-label="Mês">
+                    <option *ngFor="let mes of meses; let i = index" [ngValue]="i + 1">{{ mes }}</option>
+                  </select>
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    name="editNome"
+                    maxlength="120"
+                    class="edit-nome"
+                    [(ngModel)]="editNome"
+                    (keydown.enter)="salvarEdicao()"
+                    (keydown.escape)="cancelarEdicao()"
+                    aria-label="Nome"
+                  />
+                  <span class="feedback erro" role="alert" *ngIf="erroEdicao">{{ erroEdicao }}</span>
+                </td>
+                <td class="col-acao">
+                  <button type="button" class="btn-editar" (click)="salvarEdicao()">Salvar</button>
+                  <button type="button" class="btn-remover" (click)="cancelarEdicao()">Cancelar</button>
+                </td>
+              </ng-template>
+            </tr>
+            <tr *ngIf="!listaFiltrada.length">
+              <td colspan="3">Nenhum resultado para a busca.</td>
             </tr>
           </tbody>
         </table>
@@ -97,9 +207,14 @@
         <ng-template #semMudanca>A lista enviada é idêntica à que já está no site. Nada foi alterado.</ng-template>
       </div>
 
-      <button type="button" class="btn" (click)="publicar()" [disabled]="publicando || !!resultado">
-        {{ publicando ? 'Publicando...' : 'Publicar no site' }}
-      </button>
+      <div class="actions">
+        <button type="button" class="btn" (click)="publicar()" [disabled]="publicando || !lista.length || !alterada">
+          {{ publicando ? 'Publicando...' : 'Publicar no site' }}
+        </button>
+        <button type="button" class="btn btn-outline" (click)="descartarAlteracoes()" [disabled]="publicando || !alterada">
+          Descartar alterações
+        </button>
+      </div>
     </section>
   </ng-container>
 </main>
