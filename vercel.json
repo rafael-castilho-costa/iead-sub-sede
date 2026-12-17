@@ -9,6 +9,11 @@
       "source": "/home/",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/ministerios",
+      "destination": "/#ministerios",
+      "permanent": true
     }
   ]
 }

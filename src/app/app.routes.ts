@@ -98,15 +98,8 @@ export const routes: Routes = [
   },
   {
     path: 'ministerios',
-    loadChildren: () => import('./views/ministerios/ministerios.module').then((m) => m.MinisteriosModule),
-    data: {
-      seo: {
-        title: 'Ministérios da IEAD Jardim Todos os Santos',
-        description:
-          'Conheça os ministérios da IEAD Jardim Todos os Santos em Senador Canedo - GO e participe das atividades da igreja.',
-        canonicalPath: '/ministerios'
-      } satisfies SeoData
-    }
+    redirectTo: '',
+    pathMatch: 'full'
   },
   {
     path: 'liderancas',
@@ -128,7 +121,8 @@ export const routes: Routes = [
         title: 'História da IEAD Jardim Todos os Santos',
         description:
           'Conheça a história da IEAD Jardim Todos os Santos e a caminhada da igreja em Senador Canedo - GO.',
-        canonicalPath: '/historia'
+        canonicalPath: '/historia',
+        noindex: true
       } satisfies SeoData
     }
   },

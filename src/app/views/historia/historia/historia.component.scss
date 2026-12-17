@@ -20,7 +20,7 @@
     border-radius: 999px;
     padding: 0.26rem 0.78rem;
     font-family: 'Poppins', sans-serif;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -30,7 +30,7 @@
 
   h1 {
     margin: 0.7rem 0 0;
-    font-family: 'Anton', sans-serif;
+    font-family: var(--ds-font-head);
     font-size: clamp(2.2rem, 3vw, 2.9rem);
     color: var(--brand);
     letter-spacing: 0.02em;
@@ -46,39 +46,19 @@
   }
 }
 
-.historia-blocos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
-}
+.historia-links {
+  text-align: center;
+  margin: 2rem auto 0;
+  max-width: 760px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--muted);
 
-.historia-card {
-  border: 1px solid #d9e6f2;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #ffffff 0%, #f6faff 100%);
-  box-shadow: 0 10px 24px rgba(19, 69, 109, 0.08);
-  padding: 1rem;
-  min-height: 190px;
-
-  h2 {
-    margin: 0;
-    font-family: 'Sora', sans-serif;
-    font-size: 1.16rem;
+  a {
     color: var(--brand-strong);
-  }
-
-  p {
-    margin: 0.65rem 0 0;
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.93rem;
-    line-height: 1.5;
-    color: var(--text);
-  }
-}
-
-@media (max-width: 980px) {
-  .historia-blocos {
-    grid-template-columns: 1fr;
+    font-weight: 600;
+    text-decoration: underline;
   }
 }
 
